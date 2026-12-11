@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe Snacks BFP</title>
+<style>
+/* VOICE: practical, upbeat internal tool. IDEA: a shared idea board for a snacks maker.
+   PICTURE: the live list and dashboard themselves. COLOUR/TYPE: Europe Snacks green, yellow, orange; Aptos.
+   LAYOUT: white branded header, tabs, content up to 1320px. */
+:root{color-scheme:light;--bg:#FFFFFF;--card:#FFFFFF;--ink:#0F524D;--mut:#4E6461;--line:#E3E6DE;--soft:#EEF3F2;--g:#0F524D;--y:#FEC526;--o:#FC5000;--ytint:#FFF7E3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Aptos,"Segoe UI",Calibri,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#fff;color:#0F524D;border-bottom:4px solid var(--y)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:20px}
+.brand img{height:60px;width:auto;display:block}
+.brand b{display:block;font-size:20px}.brand small{color:#4E6461;font-size:12px}
+.brand .t{border-left:1px solid #DCE6E4;padding-left:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+nav a{padding:11px 18px;border-radius:999px;color:#0F524D;font-weight:600;font-size:14px;text-decoration:none;border:1px solid transparent}
+nav a[aria-current=page]{background:var(--y)}
+nav a.out{border-color:#0F524D}
+.pg{display:flex;align-items:center;gap:10px;border-left:1px solid #DCE6E4;padding-left:20px;font-size:11px;color:#4E6461;line-height:1.2}
+.pg img{height:32px;width:auto}
+.mv{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#EEF3F2;border-radius:999px;padding:6px 12px}
+.dots{display:flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;background:#CFDAD8}.dots i.on{background:var(--o)}
+@media(max-width:700px){.brand img{height:44px}.pg{border:0;padding:0}nav{margin-left:0;width:100%}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKcAAAB4CAMAAACgoBIkAAAAYFBMVEUMUk8APT0BbSL+bgD+zyj+5xH9xSX6TgD6TwD+shwNTkv8IAD7UAAA///9wyUA/wAACHMOT0z8vyX//1UAAP8AAAAPUk39xSYEVVP8UAAOUUwOUUwOUUwAf38OUUsOUUwoCpKjAAAAIHRSTlMgBAQK9Qun814OVQKjAWEBApRZAwEA/f4H/o7SrwJQccCaaREAAAo/SURBVHja7ZrpdqO4EoALHBKHxE5m7ohWtKD3f8urXaUF8IIzZ86xfnTHgKSPkmoVQG5th4P55/j5+Wba5/Fof3+E28O7/jWcX19fTHs9nwd98f3m2eDGfh8HA/n2g5pmNRcj5fD68ic2/efr4F/uFzkN0KeFe3tz/znU44cFtZR/EKZDfTnr67/JeSAfR8v1kwlU/3zTtzTLe0Xpmpbp8HucWmhvJeRP4D4e3snw0qQ0Mj3/njw/DscmpSP9PJDzn5X2Ohx+h3Mw0rwZ02zS//2OPA8r8vw5kL/XMV/fh+HX9uci6JG8b2HepEm36bsFba46eX9ZxxzI4Vft53Fh1V9fHiDNO/xRY+mtOP88BPNmTifRt6vEeQfm7Zy1RLfEefPevI+zkujbz/FjRZx3Yd7DWS/9YXgU5l2c+dKbZR8esjfv5swkajjPa5gH8q9xYonq7bmo7Xdj3suZSXSR8869uQcnBl2ynvdLcwdOtPQLnPeq0E6cSaJtzj2kuQtnlGiTcx/MXTiDRFt6tBPmPpw+zNOcj8LcidMt/efH349QoT05rUSrcGk3ae7HaSVaxCE7Yu7HaSR6JOeXXb3QIzg10wEHTLti7slpC0vRMu2nQrtzko9hGB4izZ05SRTonir0EM7Bqvze0tydUwt0eATm7py6FnfefdEfwWmKyftjPoDTWKOB/Ac4ybA/5kM4H9GenE/OJ+eT88n55Hxy3sbZdeZf2smbR5Md4M60lzcNKB1JhzpGTop/05so815SoosrA1Zv4Z6VOYnnNM+CYkJwwRT4C6714BpZuELdDzNgp4eYSeSjsx1QKPNoIvUdXOuzuRAJz0ki9Sym2Pgcx+0Jc9cU6cLrzv4p15e7X7qL4vY56gYHhgZUNNBQoibUuDAwEgnzG5OIQALuJogpawI8aORkW5x+iNFKMqMM79HitEMDkjbwJgngmfNx6VWcEOVuRFfOZgboljjDSObmuEAC7Z4R9GLOsCCaU2O2BhRWY9qzAZFLmIZEj0gWRvV9L+acIiecKG8OyMyAbU5u3kG21tWTQLYjtHIKtBq3cXZEtKeze2Jh9az6wdQmEVQC6seosRJU4ZW/gRNJRagZZpaeoEiehiSx8E6PzxKJVSlEorUJa6TEKqf7XsfJ1TxDusK9jqf5tNQip3L3RFzbJE6IhjSMpDnnxEylbhTibf0SV3AGrYX0m5oRuyRhfamLnB102j9CWgdVk4SO2lP4FxLYKSQbAxdzWizd4upBdModuobk6eyJCOM3Sfw1BZ2fR1HU5tjjck5wD5zSdMl4S0DqknFKGseHFokK1p5Oy43TyzlFdIw8cxT5CgnEKUGvbR/6syXz6Odauzv1l3PO7r6Megk4lolKTgo9wuqxRrLOaczdxZw058TS7IKjQZzMxksq6fh8O+dV8vScyVicVuVZOFXS9pmP4uyjPPH+lI39WbrGjXX/DnrA6qbQDIiTrXDq+17f/wodrL7zSt8L19/FF2yStO0nit2xJPxeE2uc2FZ2cXsqJOQGp3bgyaCxdh6XhuhpZ1tvzDvV3oIizsn4ehdTT2ucKejhPTEjyA5FZBQxF6FpeoHRTh5JjN9CTtJ61d5mX9oEKp+Ipd6sDLgX1p10vAx/Z7S8tTwFkFwDLYn0JCZIkN/ak6IoxXWAmacgIonPjUfn0p9X+xOBsBkooHxHh/opXnI7b4aUk5YkbjKTIxGQXzjq0x1F8Z4Uh6ecV9lC7X4kvyT+VFmKmQu0IGFwgnZ2lDzwgh1Z4eyXLIzRFsTZ6wY9xSnxkgmdXX40LqcJjQxwW57tAXmfbQtVFx/QypckLpNvmrTvJfHwDU68qbE0idzgXDSuMuTvI58W8u06bWbzFmejIKCjtQKlxWnmKkm4rbAEm9Cr7D6jma3Hs6qosK7v1ArjigJLUGDMyZpFJ1qQcE+S1Ze0OnNT15mBlLMCszfFTFOByNvTVF8qfYgfsBhvuUOoSyWSkeK6TSqM9SZxsJ6OlMUp4m/Rq6p32n7aH/Lasp+fLZCgMpy+0+P/8862W+9uuZRAxjs0DNrqQ9KjBPdYI/U90FPPuveT87/AGXYs3vIy6Yu/Ldvqgu75Pn1xLiD9I7LUJpnPRatB5dK5gaxNiFz4u+za1uHs5SS99kTCkYaSkzettlpOM4M8G4s8WzOvPUADZnRdmXEB4YgBcsPtunN3MJCfJoS5Rj+Zc4BkLnjcc9ipCiiCF5FVSGeU7poXxF0ZqhYh/4ODIH8wEGMGkRdRfHWi5gFUVMniTlRhyMOQES89FUWox3JOicqp+GAg56QkVc2Lk5JwEVLmiwOpE85/W+Gzj4qq4IZnnLKOm3xhD3NSVHfstX6IOmA39eRGOG9kthS0uuJgVulshYzmka+vdowNqewqsmgVtGduhaA6nj81hwKjmEucvjQnKd/gpFQsZAIScXa9yIr0TR6UF4uUOSko5clxBmc3e54FcF5zLqdWjCTO9JQwRZG0vEIFHm5OHhUO4McUJGNOa0/S9nY7FJAS63wM579BnrhyD+gB1SF54lVH1HPM/BXF9RAdKnYmA2PeYiHO2TuG9OKZsGKKojJONEDIgV16I1CSK9LusRlBLPvoowPQ9ZDZ8+TypEAaab8i1g/KaD54ZvJGd1AucanDrXsi0DeNZzSyswUOpO/jhAtYuDxlDqAh2vlUVHGpQE/LJDV461TKwEUBZNLTJAyfHjJ0oDCq3p3KBU5UeurzpNHzgPebFB+CzUAqeYrvMvHkeNlRfZt+Ifj0BMUpYdhUc6F//ty+KIpEHijNj5i7ym/KmrNLd3H7Tna+q/qjOKSy2nFVZJvHHHGKKmH+Z5MTefK+cd5jOUVR4c3z9MKifvk7J1KaZT76OkNljZmUV3B2m5z9NmcXN8epUaMIX4uURYgRm5X75bnNiasjp5pHBU2kI+NLfnNjf+YQzf3ZyM7jUFPjuEmLYc55XBVA2rozoIKJPdhd48TaLOv6V6HvEmcDmb6LGCqhnIR2NkrHPF7vwelh3BliS54t64i+ECjsZx8fmJ17QXaeVXaYxgpD4rExGghz4GxvRY+zwamXBvk7DaWPofvCH8UnVKyBGH+krC9JcUh26k48j5Zph3hMUG8jbma/E0PedYsTnVsE793l/h098RfFBwq24J7ikHLlbbyjLE9iiLuAuVOCS9e9jJdotr39IkLmWeb0AMPyzFZeUjW1eNJB6KS/1uAT1oN1zjy65NM18afI8g7gzVMwzKOALmQG2/JsJDJl/EnEYmUf5x1p5elCLgPt42RhI9YNztrDVfmRBLGdH2Ur3y1U6KH5HZmJ5DY5W5+nFfmm1uwL8k2CY2VoftcmofEVloCNeGlKdr0IbqCoM5xINS1r5e9p5dM3BXg3u/CdsjxcyuM6ljghk6czNegDMtURtlUPcV9RFvWQTOdpXUEJ3yvqM01XQLL1nOA+oCpp11d8aWoytSfq6vumNepL5pExVa/yoWQon9Ocx1akTMj3f8i4bqgM5+KZAAAAAElFTkSuQmCC" alt="Europe Snacks"><div class="t"><b>Europe Snacks BFP</b><small>Cost &amp; growth ideas challenge</small></div></div>
+    <nav aria-label="Sections">
+      <a href="#dashboard" data-v="dashboard">Dashboard</a>
+      <a href="#ideas" data-v="ideas">Ideas &amp; voting</a>
+      <a href="#submit" data-v="submit" class="out">+ Submit an idea</a>
+    </nav>
+    <div class="mv" title="Each person can vote for up to 10 ideas"><span>My votes <span id="mvN">0</span>/10</span><span class="dots" id="mvDots"></span></div>
+    <div class="pg"><span>In partnership<br>with</span><img src="data:image/png;base64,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" alt="Peers Group"></div>
+  </div>
+</header>
+
+<div class="wrap" id="status" style="padding-top:16px" role="status"></div>
+
+<style>
+main{padding-block:28px 64px}
+.view{display:none;flex-direction:column;gap:20px}.view.on{display:flex}
+.h1{font-size:clamp(28px,3vw,36px);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kpi .n{font-size:clamp(32px,3.4vw,40px);font-weight:700;line-height:1.1;margin-top:6px}
+.kpi.dark{background:var(--g);color:#fff;border-color:var(--g)}.kpi.dark .n{color:var(--y)}.kpi.dark .mut{color:#CFE3DF}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.bars{display:flex;flex-direction:column;gap:10px;font-size:14px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:12px}
+.bar .tr{height:16px;border-radius:4px;background:var(--soft)}.bar .tr i{display:block;height:100%;border-radius:4px}
+.bar b{text-align:right;white-space:nowrap}
+.stackbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--soft);margin:14px 0}
+.leg{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.leg span{display:flex;align-items:center;gap:8px}.sw{width:10px;height:10px;border-radius:3px}
+.rank{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border:0}
+.rank .no{width:40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:18px}
+.rank:first-child .no{background:var(--y);color:#0F524D}
+.rank a{color:inherit;font-weight:600;text-decoration:none}.rank a:hover{text-decoration:underline}
+.empty{padding:28px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+<main class="wrap">
+  <section class="view" id="v-dashboard" aria-labelledby="h-dash">
+    <div><h1 class="h1" id="h-dash">Dashboard</h1><p class="mut" style="margin:6px 0 0">Where our ideas come from, what they could be worth, and which ones the teams back the most. Updated live.</p></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2 style="font-size:20px">Ideas by lever type</h2><div class="bars" id="dLever"></div></div>
+      <div class="card"><h2 style="font-size:20px">Ideas by department</h2><div class="bars" id="dDept"></div></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h2 style="font-size:20px">Potential saving</h2><div id="dSize"></div></div>
+      <div class="card"><h2 style="font-size:20px">Estimated savings by country</h2><div class="bars" id="dSav"></div><p class="mut" style="font-size:12px;margin:12px 0 0" id="dSavNote"></p></div>
+      <div class="card"><h2 style="font-size:20px">Ideas by country</h2><div class="bars" id="dCtry"></div></div>
+    </div>
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))">
+      <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:20px">Voting results – most backed ideas</h2><a href="#ideas" style="color:inherit;font-weight:600;font-size:14px">See all ideas →</a></div><div id="dTop" style="margin-top:8px"></div></div>
+      <div class="card"><h2 style="font-size:20px">Voters</h2><div id="dVoters"></div></div>
+    </div>
+  </section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--mut);flex:1 1 150px}
+.fl.wide{flex:2 1 220px}
+input,select,textarea{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);width:100%}
+textarea{height:auto;padding:10px 12px;resize:vertical}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.acc{background:var(--o);color:#0F2E2B;border-color:var(--o);font-weight:700}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.split{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.listbox{flex:1 1 100%;padding:0;overflow:hidden}
+.tblw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--ytint)}
+tbody tr.sel{background:var(--ytint);box-shadow:inset 4px 0 0 var(--o)}
+td.num{text-align:right;font-weight:700;white-space:nowrap}td.ctyv{font-weight:500;color:var(--mut)}
+th.ttl{min-width:280px}
+.it b{display:block}.it small{color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.mine{color:var(--o);font-weight:700}
+aside.detail{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(520px,100vw);border-radius:0;border-width:0 0 0 1px;display:flex;flex-direction:column;gap:16px;overflow:auto;box-shadow:-12px 0 40px rgba(15,82,77,.18);transform:translateX(105%);transition:transform .2s ease;padding-top:20px}
+aside.detail.open{transform:none}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(15,82,77,.25);display:none}.scrim.on{display:block}
+.xbtn{align-self:flex-end;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px;line-height:1;flex:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fact{background:var(--soft);border-radius:10px;padding:9px 12px;font-size:14px}.fact small{display:block;color:var(--mut);font-size:12px}
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sv div{padding:9px 12px;border-right:1px solid var(--line)}.sv div:last-child{background:var(--g);color:#fff;border:0}
+.sv small{display:block;font-size:12px;opacity:.85}.sv b{display:block;min-height:22px;font-size:16px}
+.cty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cty button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.cty button[aria-pressed=true]{background:var(--y);color:#0F524D;border:2px solid var(--g)}
+.votebox{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.quota{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ytint);border-radius:10px;padding:10px 12px;font-size:14px}
+.cm{border-top:1px solid var(--line);padding-top:10px;font-size:14px}.cm small{color:var(--mut)}
+.cm p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ed label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+.ed .full{grid-column:1/-1}
+.note{font-size:12px;color:var(--mut)}
+.tip{position:fixed;z-index:50;max-width:min(460px,calc(100vw - 24px));background:var(--g);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}.tip b{display:block;color:var(--y);font-size:12px;margin-bottom:4px}
+.queue{border:2px solid var(--o);display:flex;flex-direction:column;gap:4px}.queue[hidden]{display:none}
+.qrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.pend{background:#FFE0CC;color:#5A1F00;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:600px){.facts,.ed{grid-template-columns:1fr}.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}}
+</style>
+  <section class="view" id="v-ideas" aria-labelledby="h-ideas">
+    <div><h1 class="h1" id="h-ideas">Ideas &amp; voting</h1><p class="mut" style="margin:6px 0 0">Filter the list, open an idea to see its detail, vote for up to 10 ideas, complete the savings and leave comments.</p></div>
+    <div class="card queue" id="queue" hidden></div>
+    <div class="card filters" id="filters">
+      <label class="fl wide">Search<input type="search" id="fq" placeholder="Keyword or idea ID"></label>
+      <label class="fl">Lever<select id="fLever"></select></label>
+      <label class="fl">Department<select id="fDept"></select></label>
+      <label class="fl">Country<select id="fCtry"></select></label>
+      <label class="fl">Potential saving<select id="fSize"><option value="">All</option><option>Big</option><option>Medium</option><option>Small</option></select></label>
+      <label class="fl">Complexity<select id="fCx"><option value="">All</option><option value="Easy">Easy (1–2)</option><option value="Moderate">Moderate (2.5–3)</option><option value="Difficult">Difficult (4–5)</option></select></label>
+      <label class="fl">Show<select id="fMine"><option value="">All ideas</option><option value="mine">My votes only</option></select></label>
+      <label class="fl">Sort by<select id="fSort"><option value="savings">Largest savings</option><option value="votes">Most votes</option><option value="easy">Easiest first</option><option value="new">Newest</option><option value="id">Idea ID</option></select></label>
+      <button class="btn" id="fReset" type="button">Reset</button>
+    </div>
+    <div class="split">
+      <div class="card listbox">
+        <div style="padding:14px 16px;font-size:13px" class="mut" id="count">Loading ideas…</div>
+        <div class="tblw"><table>
+          <thead><tr><th class="ttl">Idea</th><th class="hide-s">Lever</th><th class="hide-s">Department</th><th>Potential</th><th class="hide-s" style="text-align:right">France</th><th class="hide-s" style="text-align:right">Spain</th><th class="hide-s" style="text-align:right">UK</th><th style="text-align:right">Est. savings</th><th class="hide-s">Complexity</th><th style="text-align:right">Votes</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </div>
+      <div class="tip" id="tip" role="tooltip" aria-hidden="true"><b></b><span></span></div>
+      <div class="scrim" id="scrim"></div>
+      <aside class="card detail" id="detail" aria-live="polite" aria-label="Idea detail"><p class="empty">Select an idea in the list to see its detail.</p></aside>
+    </div>
+  </section>
+
+<style>
+.form{flex:999 1 640px;display:flex;flex-direction:column;gap:16px}
+.form .card{display:flex;flex-direction:column;gap:14px}
+.form h2{font-size:18px}.form h2 span{color:var(--o)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.lb small{font-weight:400;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--y);color:#0F524D;border:2px solid var(--g)}
+.tot{background:var(--g);color:#fff;border-radius:10px;padding:8px 12px}.tot b{display:block;color:var(--y);font-size:20px;min-height:28px}
+</style>
+  <section class="view" id="v-submit" aria-labelledby="h-sub">
+    <div><h1 class="h1" id="h-sub">Submit an idea</h1><p class="mut" style="margin:6px 0 0">Anyone can contribute. Your idea is visible and open to votes as soon as you submit it.</p></div>
+    <div class="split">
+      <form class="form" id="sf" novalidate>
+        <div class="card"><h2><span>1</span> · About you</h2>
+          <div class="row">
+            <label class="lb">Country <small>Required</small><select name="country" required><option value="">Select…</option><option>France</option><option>UK</option><option>Spain</option></select></label>
+            <label class="lb">Department <small>Required</small><select name="dept" required><option value="">Select…</option><option>Continuous Improvement</option><option>Engineering</option><option>Finance</option><option>NPD</option><option>Quality</option><option>Safety &amp; Environment</option><option>Site</option><option>Supply Chain</option><option>Other</option></select></label>
+          </div>
+        </div>
+        <div class="card"><h2><span>2</span> · Your idea</h2>
+          <label class="lb">Idea title <small>Required · one short line, in English</small><input name="title" maxlength="90" required placeholder="e.g. Renegotiate MOQs to match real consumption"></label>
+          <div class="lb">Lever type <small>Required</small><div class="opts" id="sLever"></div></div>
+          <label class="lb">Description <small>Required · in English · what happens today and what you propose</small><textarea name="desc" rows="5" maxlength="2000" required placeholder="Describe the current situation, the change you propose, and which sites, lines or products it concerns."></textarea></label>
+        </div>
+        <div class="card"><h2><span>3</span> · Value of the idea</h2>
+          <div class="lb">Potential saving <small>Required</small><div class="opts" id="sSize"></div></div>
+          <div class="lb">Estimated savings per country <small>k€ per year · leave empty if unknown · figures are shown once validated</small></div>
+          <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+            <label class="lb">France<input name="fr" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
+            <label class="lb">Spain<input name="es" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
+            <label class="lb">UK<input name="uk" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
+            <div class="tot"><small>Total estimated</small><b id="sTot"></b></div>
+          </div>
+          <div class="row">
+            <label class="lb">Type of savings<select name="savingType"><option value="">Select…</option><option>P&amp;L</option><option>Cash</option></select></label>
+            <label class="lb">Direct or indirect spend<select name="scope"><option value="">Select…</option><option>Direct</option><option>Indirect</option><option>Direct - Indirect</option></select></label>
+          </div>
+          <label class="lb">How did you estimate it? <small>Optional</small><textarea name="details" rows="2" maxlength="1000" placeholder="Spend concerned, quote, benchmark, trial result…"></textarea></label>
+        </div>
+        <div class="card"><h2><span>4</span> · Implementation</h2>
+          <div class="lb">Complexity of implementation <small>1 = easy · 5 = difficult</small><div class="opts" id="sCx"></div></div>
+          <label class="lb" style="max-width:420px">Who should lead it? <small>Optional</small><input name="lead" maxlength="80" placeholder="e.g. Procurement, Production, NPD…"></label>
+        </div>
+        <p id="sErr" class="mine" role="alert" style="margin:0"></p>
+        <div style="display:flex;justify-content:flex-end;gap:12px"><button class="btn acc" type="submit" id="sBtn" style="height:48px;padding:0 28px">Submit my idea</button></div>
+      </form>
+      <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="background:var(--ytint)"><h3 style="font-size:17px">What makes a strong idea</h3><ul style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>One clear change, not a list of problems</li><li>A first figure, even a rough one</li><li>The sites, lines or products concerned</li><li>Who would need to be involved</li></ul></div>
+        <div class="card"><h3 style="font-size:17px">What happens next</h3><ol style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>Your idea appears in the list straight away</li><li>Colleagues in France, the UK and Spain vote (10 votes each)</li><li>Anyone can complete the savings or comment</li><li>The most backed ideas go to the steering committee</li></ol></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MAXV = 10;
+const COUNTRIES = ['France', 'UK', 'Spain'];
+const LEVERS = ['Process optimization', 'Negotiation & tender', 'Specification & standardisation', 'Sourcing & logistics', 'Tool'];
+const SIZES = { Big: ['Big (>€150k)', '#0F524D', '#FFFFFF'], Medium: ['Medium (€50–150k)', '#FEC526', '#0F524D'], Small: ['Small (<€50k)', '#E3ECEA', '#0F524D'] };
+const SRANK = { Big: 3, Medium: 2, Small: 1 };
+const num = (v) => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : null; };
+const total = (i) => (num(i.fr) || 0) + (num(i.es) || 0) + (num(i.uk) || 0);
+const kf = (v) => (v ? '€' + Math.round(v).toLocaleString('en-GB') + 'k' : '');
+const cxi = (c) => (c == null || c === '' ? ['—', '#E3ECEA', '#0F524D'] : c <= 2 ? ['Easy', '#DDEFE3', '#1F5229'] : c <= 3 ? ['Moderate', '#FFF1C2', '#5C4300'] : ['Difficult', '#FFE0CC', '#8A2C00']);
+const chip = (t, bg, fg) => `<span class="chip" style="background:${bg};color:${fg}">${esc(t)}</span>`;
+const rid = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); } };
+const when = (t) => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+
+const S = { raw: [], sav: new Map(), props: [], admin: false, ideas: [], votes: new Map(), comments: [], edits: [], me: null, names: {}, sel: null, editing: false, voter: null, loaded: false, busy: false };
+let db = null, user = null, people = {};
+
+/* ---------- names ---------- */
+async function names(ids) {
+  if (!user) return;
+  const need = ids.filter((i) => i && !(i in S.names));
+  if (!need.length) return;
+  need.forEach((i) => (S.names[i] = ''));
+  try { const ps = await user.profiles(need); for (const i of need) S.names[i] = (ps[i] && ps[i].name) || ''; render(); } catch (e) { /* keep blanks */ }
+}
+const nm = (id) => (id === S.me ? 'You' : people[id] || S.names[id] || 'A colleague');
+
+/* ---------- savings (validated figures live in savings/<ideaId>, written by the owner only) ---------- */
+const SK = { fr: 'France', es: 'Spain', uk: 'UK' };
+function merge() { S.ideas = S.raw.map((d) => { const v = S.sav.get(d.id) || {}; return Object.assign({}, d, { fr: num(v.fr), es: num(v.es), uk: num(v.uk) }); }); }
+const pending = (id) => S.props.filter((p) => p.status === 'pending' && (!id || p.ideaId === id)).sort((a, b) => a.at - b.at);
+const fmtK = (v) => (num(v) ? Math.round(num(v)).toLocaleString('en-GB') + ' k€' : 'empty');
+const propLine = (p) => Object.keys(p.changes || {}).map((k) => `${SK[k]}: ${fmtK((p.old || {})[k])} → ${fmtK(p.changes[k])}`).join(' · ');
+async function applySavings(ideaId, changes, note) {
+  const cur = S.sav.get(ideaId) || {};
+  const next = { fr: num(cur.fr), es: num(cur.es), uk: num(cur.uk) };
+  for (const k of Object.keys(changes)) next[k] = num(changes[k]);
+  await db.doc('savings/' + ideaId).set(Object.assign(next, { updatedBy: S.me, updatedAt: Date.now() }));
+  await db.collection('edits').doc(rid()).set({ ideaId, by: S.me, at: Date.now(), changes: Object.keys(changes).map((k) => `Savings ${SK[k]}: ${fmtK(cur[k])} → ${fmtK(changes[k])}${note ? ' (' + note + ')' : ''}`) });
+}
+async function decide(pid, ok) {
+  const p = S.props.find((x) => x.pid === pid); if (!p || !S.admin) return;
+  try {
+    if (ok) await applySavings(p.ideaId, p.changes, 'validated, proposed by ' + nm(p.by));
+    await db.doc('proposals/' + pid).update({ status: ok ? 'approved' : 'rejected', decidedBy: S.me, decidedAt: Date.now() });
+    flash(ok ? 'Savings validated and applied to ' + p.ideaId + '.' : 'Proposal rejected.');
+  } catch (e) { flash('This decision could not be saved.'); }
+}
+function renderQueue() {
+  const el = $('#queue'); if (!el) return;
+  const P = pending();
+  if (!S.admin || !P.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<h2 style="font-size:18px">Savings awaiting your validation (${P.length})</h2>` + P.map((p) => { const i = S.ideas.find((x) => x.id === p.ideaId); return `<div class="qrow"><div><a href="#idea-${esc(p.ideaId)}" style="color:inherit;font-weight:600">${esc(p.ideaId)} · ${esc(i ? i.title : '')}</a><div style="font-size:14px">${esc(propLine(p))}</div><small class="mut">Proposed by ${esc(nm(p.by))} on ${esc(when(p.at))}${p.note ? ' · “' + esc(p.note) + '”' : ''}</small></div><div style="display:flex;gap:8px"><button type="button" class="btn" data-dec="no" data-pid="${esc(p.pid)}">Reject</button><button type="button" class="btn pri" data-dec="ok" data-pid="${esc(p.pid)}">Validate</button></div></div>`; }).join('');
+  names(P.map((p) => p.by));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button[data-dec]'); if (b) decide(b.dataset.pid, b.dataset.dec === 'ok'); });
+
+/* ---------- derived ---------- */
+const myVote = () => S.votes.get(S.me) || { ideas: [], country: '' };
+function voteCounts() {
+  const c = {};
+  for (const v of S.votes.values()) for (const id of v.ideas || []) c[id] = (c[id] || 0) + 1;
+  return c;
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const h = location.hash.slice(1);
+  let v = 'dashboard';
+  if (h === 'ideas' || h === 'submit') v = h;
+  if (h.startsWith('idea-')) { v = 'ideas'; if (S.sel !== h.slice(5)) { S.sel = h.slice(5); S.editing = false; S.draft = ''; } }
+  document.querySelectorAll('.view').forEach((e) => e.classList.toggle('on', e.id === 'v-' + v));
+  document.querySelectorAll('nav a').forEach((a) => (a.getAttribute('data-v') === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  render(); renderDetail(true);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- dashboard ---------- */
+function bars(el, counter, color, fmt) {
+  const ent = Object.entries(counter).sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, ...ent.map((e) => e[1]));
+  el.innerHTML = ent.length ? ent.map(([k, n]) => `<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${(n / mx) * 100}%;background:${color}"></i></span><b>${esc(fmt ? fmt(n) : n)}</b></div>`).join('') : '<p class="empty">No data yet.</p>';
+}
+function count(key) { const c = {}; for (const i of S.ideas) { const k = i[key] || 'Not specified'; c[k] = (c[k] || 0) + 1; } return c; }
+function renderDash() {
+  const I = S.ideas, vc = voteCounts();
+  const costed = I.filter((i) => total(i) > 0);
+  const tot = costed.reduce((a, i) => a + total(i), 0);
+  const sz = count('size');
+  const voters = [...S.votes.values()].filter((v) => (v.ideas || []).length);
+  const scope = count('scope');
+  $('#kpis').innerHTML = [
+    ['Ideas', I.length, `${scope.Direct || 0} direct · ${scope.Indirect || 0} indirect · ${scope['Direct - Indirect'] || 0} both`],
+    ['Estimated savings', tot ? '€' + (tot / 1000).toFixed(2) + 'M' : '—', `From the ${costed.length} ideas costed so far`],
+    ['Big-potential ideas', sz.Big || 0, `${sz.Medium || 0} medium · ${sz.Small || 0} small`],
+  ].map(([l, n, s]) => `<div class="card kpi"><div class="mut" style="font-size:13px">${l}</div><div class="n">${esc(n)}</div><div class="mut" style="font-size:13px">${esc(s)}</div></div>`).join('') +
+    `<div class="card kpi dark"><div class="mut" style="font-size:13px">Total voters</div><div class="n">${voters.length}</div><div class="mut" style="font-size:13px">${Object.values(vc).reduce((a, b) => a + b, 0)} votes cast · 10 max per person</div></div>`;
+  bars($('#dLever'), count('lever'), 'var(--g)');
+  bars($('#dDept'), count('dept'), 'var(--g)');
+  bars($('#dCtry'), count('country'), 'var(--y)');
+  const n = I.length || 1;
+  $('#dSize').innerHTML = `<div class="stackbar">${['Big', 'Medium', 'Small'].map((k) => `<i style="width:${((sz[k] || 0) / n) * 100}%;background:${k === 'Big' ? 'var(--g)' : k === 'Medium' ? 'var(--y)' : 'var(--o)'}"></i>`).join('')}</div>` +
+    ['Big', 'Medium', 'Small'].map((k) => `<div class="leg"><span><i class="sw" style="background:${k === 'Big' ? 'var(--g)' : k === 'Medium' ? 'var(--y)' : 'var(--o)'}"></i>${SIZES[k][0]}</span><b>${sz[k] || 0}</b></div>`).join('');
+  const sv = { France: 0, UK: 0, Spain: 0 };
+  for (const i of I) { sv.France += num(i.fr) || 0; sv.UK += num(i.uk) || 0; sv.Spain += num(i.es) || 0; }
+  bars($('#dSav'), sv, 'var(--o)', (v) => kf(v) || '€0k');
+  $('#dSavNote').textContent = `Sum of the ${costed.length} costed ideas · total ${kf(tot) || '€0k'}`;
+  const top = I.filter((i) => vc[i.id]).sort((a, b) => vc[b.id] - vc[a.id] || total(b) - total(a)).slice(0, 5);
+  const mx = top.length ? vc[top[0].id] : 1;
+  $('#dTop').innerHTML = top.length ? top.map((i, k) => `<div class="rank"><span class="no">${k + 1}</span><div style="display:flex;flex-direction:column;gap:5px"><a href="#idea-${esc(i.id)}">${esc(i.title)}</a><small class="mut">${esc(i.id)} · ${esc(i.lever)} · ${esc(i.dept)} · ${esc(kf(total(i)) || (SIZES[i.size] || [''])[0])}</small><span class="tr" style="height:8px;border-radius:4px;background:var(--soft);display:block"><i style="display:block;height:8px;border-radius:4px;background:var(--g);width:${(vc[i.id] / mx) * 100}%"></i></span></div><b style="font-size:18px;white-space:nowrap">${vc[i.id]} <small class="mut" style="font-weight:400;font-size:12px">votes</small></b></div>`).join('') : '<p class="empty">No votes yet. Open an idea in “Ideas &amp; voting” to cast the first one.</p>';
+  const bc = { France: 0, UK: 0, Spain: 0 };
+  for (const v of voters) if (v.country in bc) bc[v.country]++;
+  const vn = voters.length || 1;
+  const col = { France: 'var(--g)', UK: 'var(--y)', Spain: 'var(--o)' };
+  $('#dVoters').innerHTML = `<div style="font-size:44px;font-weight:700;line-height:1;margin-top:12px">${voters.length} <span class="mut" style="font-size:15px;font-weight:500">voters</span></div><div class="stackbar">${COUNTRIES.map((c) => `<i style="width:${(bc[c] / vn) * 100}%;background:${col[c]}"></i>`).join('')}</div>` +
+    COUNTRIES.map((c) => `<div class="leg"><span><i class="sw" style="background:${col[c]}"></i>${c}</span><b>${bc[c]}</b></div>`).join('');
+}
+
+/* ---------- list ---------- */
+function fillSelect(el, vals) { const cur = el.value; el.innerHTML = '<option value="">All</option>' + vals.map((v) => `<option>${esc(v)}</option>`).join(''); el.value = vals.includes(cur) ? cur : ''; }
+function filtered() {
+  const q = $('#fq').value.trim().toLowerCase(), vc = voteCounts(), mine = myVote().ideas || [];
+  const f = { lever: $('#fLever').value, dept: $('#fDept').value, country: $('#fCtry').value, size: $('#fSize').value, cx: $('#fCx').value };
+  let L = S.ideas.filter((i) => (!f.lever || i.lever === f.lever) && (!f.dept || i.dept === f.dept) && (!f.country || i.country === f.country) && (!f.size || i.size === f.size) && (!f.cx || cxi(i.complexity)[0] === f.cx) && ($('#fMine').value !== 'mine' || mine.includes(i.id)) && (!q || (i.id + ' ' + i.title + ' ' + i.desc).toLowerCase().includes(q)));
+  const so = $('#fSort').value;
+  const by = { savings: (a, b) => (SRANK[b.size] || 0) - (SRANK[a.size] || 0) || total(b) - total(a) || a.num - b.num, votes: (a, b) => (vc[b.id] || 0) - (vc[a.id] || 0) || total(b) - total(a), easy: (a, b) => (a.complexity ?? 9) - (b.complexity ?? 9), new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0) || b.num - a.num, id: (a, b) => a.num - b.num };
+  return L.sort(by[so] || by.savings);
+}
+function renderList() {
+  fillSelect($('#fLever'), [...new Set(S.ideas.map((i) => i.lever).filter(Boolean))].sort());
+  fillSelect($('#fDept'), [...new Set(S.ideas.map((i) => i.dept).filter(Boolean))].sort());
+  fillSelect($('#fCtry'), [...new Set(S.ideas.map((i) => i.country).filter(Boolean))].sort());
+  const L = filtered(), vc = voteCounts(), mine = myVote().ideas || [];
+  $('#count').innerHTML = S.loaded ? `Showing <b>${L.length}</b> of ${S.ideas.length} ideas · hover for the initiative, click to open the detail` : 'Loading ideas…';
+  $('#rows').innerHTML = L.map((i) => {
+    const sz = SIZES[i.size] || ['—', '#E3ECEA', '#0F524D'], cx = cxi(i.complexity);
+    return `<tr data-id="${esc(i.id)}" class="${i.id === S.sel ? 'sel' : ''}" tabindex="0"><td class="it"><b>${esc(i.title)}</b><small>${esc(i.id)} · ${esc(i.country || '')}${mine.includes(i.id) ? ' · <span class="mine">★ your vote</span>' : ''}</small></td><td class="hide-s">${esc(i.lever)}</td><td class="hide-s">${esc(i.dept)}</td><td>${chip(sz[0], sz[1], sz[2])}</td><td class="num hide-s ctyv">${esc(kf(num(i.fr)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.es)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.uk)))}</td><td class="num">${esc(kf(total(i)))}</td><td class="hide-s">${i.complexity != null && i.complexity !== '' ? chip(i.complexity + '/5 · ' + cx[0], cx[1], cx[2]) : ''}</td><td class="num">${vc[i.id] || 0}</td></tr>`;
+  }).join('') || '';
+  if (S.loaded && !L.length) $('#rows').innerHTML = '<tr><td colspan="10" class="empty">No idea matches these filters.</td></tr>';
+}
+function showTip(tr) {
+  const i = S.ideas.find((x) => x.id === tr.dataset.id), tip = $('#tip');
+  if (!i || !i.desc) { tip.classList.remove('on'); return; }
+  tip.querySelector('b').textContent = i.id + ' · Initiative';
+  tip.querySelector('span').textContent = i.desc;
+  const r = tr.getBoundingClientRect();
+  tip.style.left = '0px'; tip.style.top = '0px'; tip.classList.add('on');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = Math.max(12, Math.min(r.left + 24, innerWidth - w - 12));
+  const top = r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+const hideTip = () => $('#tip').classList.remove('on');
+if (matchMedia('(hover: hover)').matches) {
+  $('#rows').addEventListener('mouseover', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) showTip(tr); });
+  $('#rows').addEventListener('mouseleave', hideTip);
+}
+$('#rows').addEventListener('focusin', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) showTip(tr); });
+$('#rows').addEventListener('focusout', hideTip);
+addEventListener('scroll', hideTip, { passive: true });
+$('#scrim').addEventListener('click', () => (location.hash = 'ideas'));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash.startsWith('#idea-')) location.hash = 'ideas'; });
+$('#rows').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) location.hash = 'idea-' + tr.dataset.id; });
+$('#rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) location.hash = 'idea-' + tr.dataset.id; } });
+['#fq', '#fLever', '#fDept', '#fCtry', '#fSize', '#fCx', '#fMine', '#fSort'].forEach((s) => $(s).addEventListener('input', renderList));
+$('#fReset').addEventListener('click', () => { ['#fq', '#fLever', '#fDept', '#fCtry', '#fSize', '#fCx', '#fMine'].forEach((s) => ($(s).value = '')); $('#fSort').value = 'savings'; renderList(); });
+
+/* ---------- detail ---------- */
+function renderDetail(force) {
+  const el = $('#detail');
+  const ae = document.activeElement;
+  if (!force && ((S.editing && $('#edf')) || (ae && el.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)))) { S.stale = true; return; }
+  S.stale = false;
+  const i = S.ideas.find((x) => x.id === S.sel);
+  const open = !!i && location.hash.startsWith('#idea-');
+  el.classList.toggle('open', open); $('#scrim').classList.toggle('on', open);
+  if (!i) { el.innerHTML = ''; return; }
+  const vc = voteCounts(), mv = myVote(), mine = mv.ideas || [], voted = mine.includes(i.id);
+  const sz = SIZES[i.size] || [''];
+  const cx = cxi(i.complexity);
+  const facts = [['Department', i.dept], ['Country', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
+  const cms = S.comments.filter((c) => c.ideaId === i.id).sort((a, b) => a.at - b.at);
+  const eds = S.edits.filter((c) => c.ideaId === i.id).sort((a, b) => b.at - a.at);
+  const voter = S.voter || mv.country || '';
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="mut" style="font-size:12px;font-weight:600">${esc(i.id)} · Idea detail</span><button type="button" class="xbtn" id="dClose" aria-label="Close idea detail">×</button></div>
+    <h2 style="font-size:24px">${esc(i.title)}</h2>
+    <p style="margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap">${esc(i.desc)}</p>
+    ${i.details ? `<p style="margin:0;font-size:13px;background:var(--ytint);border-radius:10px;padding:10px 12px;white-space:pre-wrap"><b>Notes · </b>${esc(i.details)}</p>` : ''}
+    <div class="facts">${facts.map((f) => `<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
+    <div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Estimated savings (k€ per year)</div>
+    <div class="sv">${[['France', i.fr], ['Spain', i.es], ['UK', i.uk]].map((c) => `<div><small>${c[0]}</small><b>${num(c[1]) ? Math.round(num(c[1])).toLocaleString('en-GB') : ''}</b></div>`).join('')}<div><small>Total</small><b>${total(i) ? Math.round(total(i)).toLocaleString('en-GB') : ''}</b></div></div></div>`;
+  const pp = pending(i.id);
+  if (pp.length) html += `<div class="pend"><b>Savings change${pp.length > 1 ? 's' : ''} awaiting validation</b>${pp.map((p) => `<div>${esc(propLine(p))}<br><small>Proposed by ${esc(nm(p.by))} on ${esc(when(p.at))}${p.note ? ' · “' + esc(p.note) + '”' : ''}</small>${S.admin ? `<div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn" data-dec="no" data-pid="${esc(p.pid)}">Reject</button><button type="button" class="btn pri" data-dec="ok" data-pid="${esc(p.pid)}">Validate</button></div>` : ''}</div>`).join('')}</div>`;
+  if (S.editing) {
+    html += `<form class="ed" id="edf">
+      <label class="full">Description<textarea name="desc" rows="4" maxlength="2000">${esc(i.desc)}</textarea></label>
+      <label class="full">Notes<textarea name="details" rows="2" maxlength="1000">${esc(i.details || '')}</textarea></label>
+      <label>Savings France (k€)<input name="fr" type="number" min="0" step="any" value="${esc(num(i.fr) ?? '')}"></label>
+      <label>Savings Spain (k€)<input name="es" type="number" min="0" step="any" value="${esc(num(i.es) ?? '')}"></label>
+      <label>Savings UK (k€)<input name="uk" type="number" min="0" step="any" value="${esc(num(i.uk) ?? '')}"></label>
+      ${S.admin ? '' : '<p class="note full" style="margin:0">Changes to the savings figures are sent for validation before they appear. Other changes are saved straight away.</p><label class="full">Basis for the savings figures (optional)<input name="snote" maxlength="200" placeholder="e.g. supplier quote, volume × price gap"></label>'}
+      <label>Potential saving<select name="size">${Object.keys(SIZES).map((k) => `<option value="${k}" ${i.size === k ? 'selected' : ''}>${SIZES[k][0]}</option>`).join('')}</select></label>
+      <label>Complexity (1–5)<select name="complexity"><option value="">—</option>${[1, 2, 2.5, 3, 4, 5].map((c) => `<option ${Number(i.complexity) === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      <label>Lead<input name="lead" maxlength="80" value="${esc(i.lead || '')}"></label>
+      <label class="full">Eligible categories<input name="categories" maxlength="200" value="${esc(i.categories || '')}"></label>
+      <div class="full" style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" id="edCancel">Cancel</button><button class="btn pri" type="submit">Save changes</button></div>
+    </form>`;
+  } else {
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="note">${eds.length ? `Last updated by ${esc(nm(eds[0].by))} on ${esc(when(eds[0].at))}` : 'Know more about this idea?'}</span><button type="button" class="btn" id="edOpen">Complete or edit this idea</button></div>`;
+  }
+  html += `<div class="votebox"><h3 style="font-size:17px">Vote for this idea</h3>
+    <div class="quota"><span>You have used <b>${mine.length} of ${MAXV}</b> votes</span><span class="dots">${Array.from({ length: MAXV }, (_, k) => `<i class="${k < mine.length ? 'on' : ''}"></i>`).join('')}</span></div>
+    <span class="mut" style="font-size:13px">1 · Select your country</span>
+    <div class="cty">${COUNTRIES.map((c) => `<button type="button" data-c="${c}" aria-pressed="${voter === c}">${c}</button>`).join('')}</div>
+    <span class="mut" style="font-size:13px">2 · ${voted ? 'Your vote is recorded' : 'Confirm your vote'}</span>
+    ${voted ? `<div style="display:flex;gap:10px"><div class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;background:#DDEFE3;color:#1F5229;border-color:#DDEFE3">✓ Voted · ${esc(mv.country)}</div><button type="button" class="btn" id="unvote">Remove my vote</button></div>`
+      : `<button type="button" class="btn pri" id="vote" style="height:48px" ${mine.length >= MAXV ? 'disabled' : ''}>Vote for this idea</button>${mine.length >= MAXV ? '<span class="note">You have used all 10 votes. Remove one of your votes to back this idea.</span>' : ''}`}
+    <span class="note">${vc[i.id] || 0} vote(s) for this idea</span></div>
+    <div class="votebox"><h3 style="font-size:17px">Comments (${cms.length})</h3>
+    ${cms.map((c) => `<div class="cm"><small><b>${esc(nm(c.by))}</b> · ${esc(when(c.at))}</small><p>${esc(c.text)}</p></div>`).join('') || '<span class="note">No comment yet.</span>'}
+    <form id="cmf" style="display:flex;flex-direction:column;gap:8px"><label class="lb" for="cmt">Add a comment</label><textarea id="cmt" rows="2" maxlength="1000" placeholder="Share data, a concern or a suggestion"></textarea><button class="btn" type="submit" style="align-self:flex-end">Post comment</button></form></div>
+    ${eds.length ? `<details><summary class="note" style="cursor:pointer">Change history (${eds.length})</summary>${eds.map((e) => `<div class="cm"><small><b>${esc(nm(e.by))}</b> · ${esc(when(e.at))}</small><p>${esc((e.changes || []).join('\n'))}</p></div>`).join('')}</details>` : ''}`;
+  el.innerHTML = html;
+  if ($('#cmt')) $('#cmt').value = S.draft || '';
+  names([...cms.map((c) => c.by), ...eds.map((e) => e.by)]);
+}
+$('#detail').addEventListener('click', async (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.c) { S.voter = t.dataset.c; if (myVote().ideas.length) await saveVote(myVote().ideas, t.dataset.c); renderDetail(); }
+  if (t.id === 'dClose') { location.hash = 'ideas'; return; }
+  if (t.id === 'edOpen') { S.editing = true; renderDetail(true); }
+  if (t.id === 'edCancel') { S.editing = false; renderDetail(true); }
+  if (t.id === 'vote') {
+    const mv = myVote(), c = S.voter || mv.country;
+    if (!c) { flash('Select your country first.'); return; }
+    if (mv.ideas.length >= MAXV) return;
+    await saveVote([...mv.ideas, S.sel], c);
+  }
+  if (t.id === 'unvote') { const mv = myVote(); await saveVote(mv.ideas.filter((x) => x !== S.sel), mv.country); }
+});
+$('#detail').addEventListener('input', (e) => { if (e.target.id === 'cmt') S.draft = e.target.value; });
+$('#detail').addEventListener('focusout', () => setTimeout(() => { if (S.stale && !S.editing && !$('#detail').contains(document.activeElement)) renderDetail(); }, 0));
+$('#detail').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (e.target.id === 'cmf') {
+    const text = $('#cmt').value.trim(); if (!text || !db) return;
+    try { await db.collection('comments').doc(rid()).set({ ideaId: S.sel, text, by: S.me, at: Date.now() }); S.draft = ''; $('#cmt').blur(); renderDetail(true); } catch (err) { flash('Your comment could not be saved. Please sign in again and retry.'); }
+  }
+  if (e.target.id === 'edf') {
+    const i = S.ideas.find((x) => x.id === S.sel); if (!i || !db) return;
+    const fd = new FormData(e.target), up = {}, changes = [];
+    const labels = { desc: 'Description', details: 'Notes', size: 'Potential saving', complexity: 'Complexity', lead: 'Lead', categories: 'Eligible categories' };
+    for (const k of Object.keys(labels)) {
+      let v = String(fd.get(k) ?? '').trim();
+      let nv = ['fr', 'es', 'uk'].includes(k) ? num(v) : k === 'complexity' ? (v === '' ? null : Number(v)) : v || null;
+      const ov = ['fr', 'es', 'uk'].includes(k) ? num(i[k]) : i[k] ?? null;
+      if (String(nv ?? '') !== String(ov ?? '')) { up[k] = nv; changes.push(['desc', 'details'].includes(k) ? labels[k] + ' updated' : `${labels[k]}: ${ov ?? '—'} → ${nv ?? '—'}`); }
+    }
+    const sc = {}, old = {};
+    for (const k of ['fr', 'es', 'uk']) { const nv = num(fd.get(k)), ov = num(i[k]); if ((nv ?? '') !== (ov ?? '')) { sc[k] = nv; old[k] = ov; } }
+    const hasS = Object.keys(sc).length;
+    if (!changes.length && !hasS) { S.editing = false; renderDetail(true); return; }
+    try {
+      if (changes.length) {
+        await db.doc('ideas/' + i.id).update(Object.assign(up, { updatedBy: S.me, updatedAt: Date.now() }));
+        await db.collection('edits').doc(rid()).set({ ideaId: i.id, by: S.me, at: Date.now(), changes });
+      }
+      if (hasS && S.admin) await applySavings(i.id, sc);
+      if (hasS && !S.admin) await db.collection('proposals').doc(rid()).set({ ideaId: i.id, by: S.me, at: Date.now(), status: 'pending', changes: sc, old, note: String(fd.get('snote') || '').trim() || null });
+      S.editing = false; renderDetail(true);
+      flash(hasS && !S.admin ? 'Thank you! Your savings figures were sent for validation.' + (changes.length ? ' Your other changes are saved.' : '') : 'Changes saved.');
+    } catch (err) { flash('Your changes could not be saved. Please sign in again and retry.'); }
+  }
+});
+async function saveVote(ideas, country) {
+  if (!db || !S.me || S.busy) return;
+  S.busy = true;
+  try { await db.doc('votes/' + S.me).set({ ideas: ideas.slice(0, MAXV), country, at: Date.now() }); }
+  catch (err) { flash('Your vote could not be saved. Please sign in again and retry.'); }
+  S.busy = false;
+}
+
+/* ---------- submit ---------- */
+const sel = { lever: '', size: '', complexity: null };
+function opts(el, key, list) {
+  el.innerHTML = list.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${String(sel[key]) === String(v)}">${esc(t)}</button>`).join('');
+}
+function renderForm() {
+  opts($('#sLever'), 'lever', LEVERS.map((l) => [l, l]));
+  opts($('#sSize'), 'size', [['Small', 'Small · < €50k'], ['Medium', 'Medium · €50k–150k'], ['Big', 'Big · > €150k']]);
+  opts($('#sCx'), 'complexity', [[1, '1 · Easy'], [2, '2'], [3, '3 · Moderate'], [4, '4'], [5, '5 · Difficult']]);
+}
+[['#sLever', 'lever'], ['#sSize', 'size'], ['#sCx', 'complexity']].forEach(([s, k]) => $(s).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sel[k] = k === 'complexity' ? Number(b.dataset.v) : b.dataset.v; renderForm(); }));
+$('#sf').addEventListener('input', () => { const f = $('#sf'); const t = ['fr', 'es', 'uk'].reduce((a, k) => a + (num(f[k].value) || 0), 0); $('#sTot').textContent = kf(t); });
+$('#sf').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, err = $('#sErr');
+  const miss = [];
+  if (!f.country.value) miss.push('country'); if (!f.dept.value) miss.push('department'); if (!f.title.value.trim()) miss.push('title'); if (!sel.lever) miss.push('lever type'); if (!f.desc.value.trim()) miss.push('description'); if (!sel.size) miss.push('potential saving');
+  if (miss.length) { err.textContent = 'Please complete: ' + miss.join(', ') + '.'; return; }
+  if (!db) { err.textContent = 'The platform is not connected. Reload the page and try again.'; return; }
+  err.textContent = '';
+  $('#sBtn').disabled = true;
+  let n = Math.max(0, ...S.ideas.map((i) => i.num || 0)) + 1;
+  try {
+    let id = 'BFP-' + String(n).padStart(2, '0');
+    while ((await db.doc('ideas/' + id).get()).exists) { n++; id = 'BFP-' + String(n).padStart(2, '0'); }
+    await db.doc('ideas/' + id).set({ num: n, title: f.title.value.trim(), desc: f.desc.value.trim(), details: f.details.value.trim() || null, dept: f.dept.value, country: f.country.value, lever: sel.lever, scope: f.scope.value || null, savingType: f.savingType.value || null, size: sel.size, complexity: sel.complexity, lead: f.lead.value.trim() || null, categories: null, createdBy: S.me, createdAt: Date.now() });
+    const sc = {}; for (const k of ['fr', 'es', 'uk']) if (num(f[k].value)) sc[k] = num(f[k].value);
+    const hasS = Object.keys(sc).length;
+    if (hasS && S.admin) await applySavings(id, sc);
+    if (hasS && !S.admin) await db.collection('proposals').doc(rid()).set({ ideaId: id, by: S.me, at: Date.now(), status: 'pending', changes: sc, old: {}, note: f.details.value.trim().slice(0, 200) || null });
+    f.reset(); sel.lever = ''; sel.size = ''; sel.complexity = null; renderForm(); $('#sTot').textContent = '';
+    location.hash = 'idea-' + id; flash('Thank you! Your idea ' + id + ' is now online and open to votes.' + (hasS && !S.admin ? ' Its savings figures will appear once validated.' : ''));
+  } catch (er) { err.textContent = 'Your idea could not be saved. Please sign in again and retry.'; }
+  $('#sBtn').disabled = false;
+});
+
+/* ---------- shell ---------- */
+let ft;
+function flash(m) { const s = $('#status'); s.innerHTML = `<div class="card" style="padding:12px 16px;background:var(--ytint);font-weight:600">${esc(m)}</div>`; clearTimeout(ft); ft = setTimeout(() => (s.innerHTML = ''), 5000); }
+function render() {
+  const mv = myVote();
+  $('#mvN').textContent = (mv.ideas || []).length;
+  $('#mvDots').innerHTML = Array.from({ length: MAXV }, (_, k) => `<i class="${k < (mv.ideas || []).length ? 'on' : ''}"></i>`).join('');
+  renderDash(); renderQueue(); renderList(); renderDetail();
+}
+renderForm(); route();
+
+/* ================= Configuration: fill in after creating your Supabase project ================= */
+const CONFIG = {
+  SUPABASE_URL: 'https://YOUR-PROJECT.supabase.co',   // Supabase > Project settings > API > Project URL
+  SUPABASE_ANON_KEY: 'YOUR-ANON-PUBLIC-KEY',          // Supabase > Project settings > API > anon public key (safe to publish)
+  REFRESH_SECONDS: 15,
+};
+
+/* ================= Data layer: one Supabase table "records" (col, key, data) ================= */
+const configured = () => /^https:\/\/.+\.supabase\.co/.test(CONFIG.SUPABASE_URL) && !/YOUR-/.test(CONFIG.SUPABASE_ANON_KEY);
+let sb = null;
+
+function makeSupabase() {
+  sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { persistSession: true, detectSessionInUrl: true } });
+  return {
+    mode: 'supabase',
+    async session() { const { data } = await sb.auth.getSession(); return data.session; },
+    async me() {
+      const { data: { user: u } } = await sb.auth.getUser();
+      let admin = false;
+      try { const { data } = await sb.rpc('is_validator'); admin = !!data; } catch (e) {}
+      return { id: u.id, email: u.email || '', name: (u.user_metadata && u.user_metadata.name) || (u.email ? u.email.split('@')[0] : ''), admin };
+    },
+    async ready() { return true; },
+    async load(c) {
+      const { data, error } = await sb.from('records').select('key,data').eq('col', c).limit(10000);
+      if (error) throw error;
+      return data.map((r, i) => ({ key: r.key, spId: i, data: r.data }));
+    },
+    async create(c, key, data) { const { error } = await sb.from('records').upsert({ col: c, key, data }); if (error) throw error; },
+    async update(c, spId, key, data) { const { error } = await sb.from('records').upsert({ col: c, key, data }); if (error) throw error; },
+  };
+}
+
+function makeLocal() {
+  const K = 'bfp-demo-';
+  const read = (c) => { try { return JSON.parse(localStorage.getItem(K + c) || '[]'); } catch (e) { return []; } };
+  const write = (c, rows) => { try { localStorage.setItem(K + c, JSON.stringify(rows)); } catch (e) {} };
+  return {
+    mode: 'local',
+    async me() { return { id: 'demo-user', name: 'Demo user', admin: true }; },
+    async ready() { return read('ideas').length > 0; },
+    async load(c) { return read(c).map((r, i) => ({ key: r.key, spId: i, data: r.data })); },
+    async create(c, key, data) { const rows = read(c); rows.push({ key, data }); write(c, rows); },
+    async update(c, spId, key, data) { const rows = read(c); const i = rows.findIndex((r) => r.key === key); if (i >= 0) rows[i].data = data; else rows.push({ key, data }); write(c, rows); },
+  };
+}
+
+/* A small store with the calls the page uses: collection(), doc(), set, update, get, onSnapshot. */
+function makeDb(back) {
+  const cache = {}, subs = {};
+  const snap = (c) => ({ docs: [...(cache[c] || new Map()).entries()].map(([id, r]) => ({ id, data: () => r.data })) });
+  async function refresh(c) {
+    const rows = await back.load(c);
+    cache[c] = new Map(rows.map((r) => [r.key, r]));
+    (subs[c] || []).forEach((s) => { try { s.cb(snap(c)); } catch (e) { console.error(e); } });
+  }
+  async function refreshAll() { for (const c of Object.keys(subs)) { try { await refresh(c); } catch (e) { (subs[c] || []).forEach((s) => s.fail && s.fail(e)); } } }
+  async function write(c, id, data) {
+    const r = cache[c] && cache[c].get(id);
+    if (r) await back.update(c, r.spId, id, data); else await back.create(c, id, data);
+    await refresh(c);
+  }
+  function doc(c, id) {
+    return {
+      async set(data) { await write(c, id, data); },
+      async update(patch) { await refresh(c); const r = cache[c].get(id); if (!r) throw new Error('missing'); await write(c, id, Object.assign({}, r.data, patch)); },
+      async get() { await refresh(c); return { exists: cache[c].has(id), data: () => (cache[c].get(id) || {}).data }; },
+    };
+  }
+  const split = (p) => { const i = p.indexOf('/'); return [p.slice(0, i), p.slice(i + 1)]; };
+  return {
+    refreshAll,
+    doc(path) { const [c, id] = split(path); return doc(c, id); },
+    collection(c) {
+      return {
+        doc: (id) => doc(c, id),
+        onSnapshot(cb, fail) { (subs[c] = subs[c] || []).push({ cb, fail }); refresh(c).catch((e) => fail && fail(e)); },
+      };
+    },
+  };
+}
+
+/* ================= Start-up: sign-in, then load ================= */
+(async () => {
+  const status = (h) => ($('#status').innerHTML = h ? `<div class="card" style="padding:16px">${h}</div>` : '');
+  const main = document.querySelector('main');
+  let back;
+  if (!configured() || !window.supabase) {
+    back = makeLocal();
+    status('<b>Demo mode.</b> The database is not connected yet (see CONFIG at the top of the file), so everything is saved only in this browser.');
+  } else {
+    back = makeSupabase();
+    let session = await back.session();
+    if (!session) {
+      main.style.display = 'none';
+      await new Promise((resolve) => {
+        status(`<h2 style="font-size:22px">Welcome to Europe Snacks BFP</h2>
+          <p class="mut" style="margin:6px 0 14px">Enter your name to browse the ideas, vote and comment. Your name is shown with your comments.</p>
+          <form id="lg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label class="lb" style="flex:1 1 240px">Your name<input name="n" required maxlength="60" autocomplete="name" placeholder="First and last name"></label>
+            <button class="btn pri" type="submit">Enter the platform</button>
+          </form>
+          <details style="margin-top:14px"><summary class="note" style="cursor:pointer">Validator sign-in (by e-mail)</summary>
+          <form id="vlg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px">
+            <label class="lb" style="flex:1 1 240px">Work e-mail<input name="e" type="email" required autocomplete="email"></label>
+            <button class="btn" type="submit">Send me a sign-in link</button>
+          </form></details>
+          <p id="lgMsg" class="mine" role="alert" style="margin:10px 0 0"></p>`);
+        $('#lg').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const n = e.target.n.value.trim(); if (!n) return;
+          const { error } = await sb.auth.signInAnonymously({ options: { data: { name: n } } });
+          if (error) $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; else resolve();
+        });
+        $('#vlg').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const { error } = await sb.auth.signInWithOtp({ email: e.target.e.value.trim(), options: { emailRedirectTo: location.href.split('#')[0] } });
+          $('#lgMsg').textContent = error ? 'Could not send the link: ' + error.message : 'Check your inbox and open the sign-in link on this device.';
+        });
+      });
+      main.style.display = '';
+    }
+    status('');
+  }
+  const me = await back.me();
+  S.me = me.id; S.admin = me.admin;
+  db = makeDb(back);
+  const fail = () => flash('Connection problem: some data may be out of date.');
+  db.collection('people').onSnapshot((q) => { people = Object.fromEntries(q.docs.map((d) => [d.id, d.data().name])); render(); }, fail);
+  db.collection('savings').onSnapshot((q) => { S.sav = new Map(q.docs.map((d) => [d.id, d.data()])); merge(); render(); }, fail);
+  db.collection('proposals').onSnapshot((q) => { S.props = q.docs.map((d) => Object.assign({ pid: d.id }, d.data())); render(); }, fail);
+  db.collection('ideas').onSnapshot((q) => { S.raw = q.docs.map((d) => Object.assign({ id: d.id }, d.data())); merge(); S.loaded = true; render(); }, fail);
+  db.collection('votes').onSnapshot((q) => { S.votes = new Map(q.docs.map((d) => [d.id, d.data()])); render(); }, fail);
+  db.collection('comments').onSnapshot((q) => { S.comments = q.docs.map((d) => d.data()); renderDetail(); }, fail);
+  db.collection('edits').onSnapshot((q) => { S.edits = q.docs.map((d) => d.data()); renderDetail(); }, fail);
+  setTimeout(async () => { if (me.name && people[S.me] !== me.name) { try { await db.doc('people/' + S.me).set({ name: me.name }); } catch (e) {} } }, 1500);
+  setInterval(() => { if (!document.hidden) db.refreshAll(); }, CONFIG.REFRESH_SECONDS * 1000);
+})();
+
+}
+</script>
+</body>
+</html>
