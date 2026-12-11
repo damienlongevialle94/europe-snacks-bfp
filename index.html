@@ -285,7 +285,8 @@ async function decide(pid, ok) {
 function renderQueue() {
   const el = $('#queue'); if (!el) return;
   const P = pending();
-  if (!S.admin || !P.length) { el.hidden = true; el.innerHTML = ''; return; }
+  if (!S.admin) { el.hidden = true; el.innerHTML = ''; return; }
+  if (!P.length) { el.hidden = false; el.innerHTML = '<h2 style="font-size:18px">Savings awaiting your validation (0)</h2><p class="note" style="margin:0">You are signed in as a validator. Savings figures proposed by participants will appear here.</p>'; return; }
   el.hidden = false;
   el.innerHTML = `<h2 style="font-size:18px">Savings awaiting your validation (${P.length})</h2>` + P.map((p) => { const i = S.ideas.find((x) => x.id === p.ideaId); return `<div class="qrow"><div><a href="#idea-${esc(p.ideaId)}" style="color:inherit;font-weight:600">${esc(p.ideaId)} · ${esc(i ? i.title : '')}</a><div style="font-size:14px">${esc(propLine(p))}</div><small class="mut">Proposed by ${esc(nm(p.by))} on ${esc(when(p.at))}${p.note ? ' · “' + esc(p.note) + '”' : ''}</small></div><div style="display:flex;gap:8px"><button type="button" class="btn" data-dec="no" data-pid="${esc(p.pid)}">Reject</button><button type="button" class="btn pri" data-dec="ok" data-pid="${esc(p.pid)}">Validate</button></div></div>`; }).join('');
   names(P.map((p) => p.by));
@@ -690,7 +691,7 @@ function makeDb(back) {
   }
   const me = await back.me();
   S.me = me.id; S.admin = me.admin;
-  if (sb) { const so = $('#signout'); so.hidden = false; so.title = me.email ? 'Signed in as ' + me.email : 'Signed in as ' + (me.name || 'participant'); so.addEventListener('click', async () => { try { await sb.auth.signOut(); } catch (e) {} location.reload(); }); }
+  if (sb) { const so = $('#signout'); so.hidden = false; if (me.admin) { so.textContent = '✓ Validator · Sign out'; so.style.background = '#FFF1C2'; } so.title = me.email ? 'Signed in as ' + me.email : 'Signed in as ' + (me.name || 'participant'); so.addEventListener('click', async () => { try { await sb.auth.signOut(); } catch (e) {} location.reload(); }); }
   db = makeDb(back);
   const fail = () => flash('Connection problem: some data may be out of date.');
   db.collection('people').onSnapshot((q) => { people = Object.fromEntries(q.docs.map((d) => [d.id, d.data().name])); render(); }, fail);
