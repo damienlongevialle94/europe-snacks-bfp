@@ -671,6 +671,11 @@ function makeDb(back) {
           <form id="vlg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px">
             <label class="lb" style="flex:1 1 240px">Work e-mail<input name="e" type="email" required autocomplete="email"></label>
             <button class="btn" type="submit">Send me a sign-in link</button>
+          </form>
+          <form id="vpw" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px">
+            <label class="lb" style="flex:1 1 200px">Validator e-mail<input name="e" type="email" required autocomplete="username"></label>
+            <label class="lb" style="flex:1 1 200px">Password<input name="p" type="password" required autocomplete="current-password"></label>
+            <button class="btn pri" type="submit">Sign in with password</button>
           </form></details>
           <p id="lgMsg" class="mine" role="alert" style="margin:10px 0 0"></p>`);
         $('#lg').addEventListener('submit', async (e) => {
@@ -684,6 +689,12 @@ function makeDb(back) {
           const { error } = await sb.auth.signInWithOtp({ email: e.target.e.value.trim(), options: { emailRedirectTo: location.href.split('#')[0] } });
           $('#lgMsg').textContent = error ? 'Could not send the link: ' + error.message : 'Check your inbox and open the sign-in link on this device.';
         });
+        $('#vpw').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const { error } = await sb.auth.signInWithPassword({ email: e.target.e.value.trim(), password: e.target.p.value });
+          if (error) $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; else resolve();
+        });
+        if (/error_code=otp_expired/.test(location.hash)) { $('#vlg').closest('details').open = true; $('#lgMsg').textContent = 'That sign-in link had already been used (often by the e-mail security filter). Sign in with your validator password instead.'; history.replaceState(null, '', location.pathname); }
       });
       main.style.display = '';
     }
