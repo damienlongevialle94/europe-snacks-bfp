@@ -157,6 +157,7 @@ aside.detail.open{transform:none}
       <label class="fl">Lever<select id="fLever"></select></label>
       <label class="fl">Department<select id="fDept"></select></label>
       <label class="fl">BU<select id="fCtry"></select></label>
+      <label class="fl">Type<select id="fType"><option value="">All</option><option>New</option><option>Already launched</option></select></label>
       <label class="fl">Potential saving<select id="fSize"><option value="">All</option><option>Big</option><option>Medium</option><option>Small</option></select></label>
       <label class="fl">Complexity<select id="fCx"><option value="">All</option><option value="Easy">Easy (1–2)</option><option value="Moderate">Moderate (2.5–3)</option><option value="Difficult">Difficult (4–5)</option></select></label>
       <label class="fl">Show<select id="fMine"><option value="">All ideas</option><option value="mine">My votes only</option></select></label>
@@ -167,7 +168,7 @@ aside.detail.open{transform:none}
       <div class="card listbox">
         <div style="padding:14px 16px;font-size:13px" class="mut" id="count">Loading ideas…</div>
         <div class="tblw"><table>
-          <thead><tr><th class="ttl">Idea</th><th class="hide-s">Lever</th><th class="hide-s">Department</th><th>Potential</th><th class="hide-s" style="text-align:right">France</th><th class="hide-s" style="text-align:right">Spain</th><th class="hide-s" style="text-align:right">UK</th><th class="hide-s" style="text-align:right">GROUP</th><th style="text-align:right">Est. savings</th><th class="hide-s">Complexity</th><th style="text-align:right">Votes</th></tr></thead>
+          <thead><tr><th class="ttl">Idea</th><th class="hide-s">Lever</th><th class="hide-s">Department</th><th>Type</th><th>Potential</th><th class="hide-s" style="text-align:right">France</th><th class="hide-s" style="text-align:right">Spain</th><th class="hide-s" style="text-align:right">UK</th><th class="hide-s" style="text-align:right">GROUP</th><th style="text-align:right">Est. savings</th><th class="hide-s">Complexity</th><th style="text-align:right">Votes</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
       </div>
@@ -250,6 +251,8 @@ const total = (i) => (num(i.fr) || 0) + (num(i.es) || 0) + (num(i.uk) || 0) + (n
 const kf = (v) => (v ? '€' + Math.round(v).toLocaleString('en-GB') + 'k' : '');
 const cxi = (c) => (c == null || c === '' ? ['—', '#E3ECEA', '#0F524D'] : c <= 2 ? ['Easy', '#DDEFE3', '#1F5229'] : c <= 3 ? ['Moderate', '#FFF1C2', '#5C4300'] : ['Difficult', '#FFE0CC', '#8A2C00']);
 const chip = (t, bg, fg) => `<span class="chip" style="background:${bg};color:${fg}">${esc(t)}</span>`;
+const TYPES = { 'New': ['#FFE0CC', '#8A2C00'], 'Already launched': ['#E3E6DE', '#2C4441'] };
+const typeChip = (t) => (t ? chip(t, (TYPES[t] || ['#E3E6DE'])[0], (TYPES[t] || [0, '#2C4441'])[1]) : '');
 const rid = () => { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2); } };
 const when = (t) => { try { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
 
@@ -363,8 +366,8 @@ function renderDash() {
 function fillSelect(el, vals) { const cur = el.value; el.innerHTML = '<option value="">All</option>' + vals.map((v) => `<option>${esc(v)}</option>`).join(''); el.value = vals.includes(cur) ? cur : ''; }
 function filtered() {
   const q = $('#fq').value.trim().toLowerCase(), vc = voteCounts(), mine = myVote().ideas || [];
-  const f = { lever: $('#fLever').value, dept: $('#fDept').value, country: $('#fCtry').value, size: $('#fSize').value, cx: $('#fCx').value };
-  let L = S.ideas.filter((i) => (!f.lever || i.lever === f.lever) && (!f.dept || i.dept === f.dept) && (!f.country || i.country === f.country) && (!f.size || i.size === f.size) && (!f.cx || cxi(i.complexity)[0] === f.cx) && ($('#fMine').value !== 'mine' || mine.includes(i.id)) && (!q || (i.id + ' ' + i.title + ' ' + i.desc).toLowerCase().includes(q)));
+  const f = { lever: $('#fLever').value, dept: $('#fDept').value, country: $('#fCtry').value, type: $('#fType').value, size: $('#fSize').value, cx: $('#fCx').value };
+  let L = S.ideas.filter((i) => (!f.lever || i.lever === f.lever) && (!f.dept || i.dept === f.dept) && (!f.country || i.country === f.country) && (!f.type || i.ideaType === f.type) && (!f.size || i.size === f.size) && (!f.cx || cxi(i.complexity)[0] === f.cx) && ($('#fMine').value !== 'mine' || mine.includes(i.id)) && (!q || (i.id + ' ' + i.title + ' ' + i.desc).toLowerCase().includes(q)));
   const so = $('#fSort').value;
   const by = { savings: (a, b) => (SRANK[b.size] || 0) - (SRANK[a.size] || 0) || total(b) - total(a) || a.num - b.num, votes: (a, b) => (vc[b.id] || 0) - (vc[a.id] || 0) || total(b) - total(a), easy: (a, b) => (a.complexity ?? 9) - (b.complexity ?? 9), new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0) || b.num - a.num, id: (a, b) => a.num - b.num };
   return L.sort(by[so] || by.savings);
@@ -377,9 +380,9 @@ function renderList() {
   $('#count').innerHTML = S.loaded ? `Showing <b>${L.length}</b> of ${S.ideas.length} ideas · hover for the initiative, click to open the detail` : 'Loading ideas…';
   $('#rows').innerHTML = L.map((i) => {
     const sz = SIZES[i.size] || ['—', '#E3ECEA', '#0F524D'], cx = cxi(i.complexity);
-    return `<tr data-id="${esc(i.id)}" class="${i.id === S.sel ? 'sel' : ''}" tabindex="0"><td class="it"><b>${esc(i.title)}</b><small>${esc(i.id)} · ${esc(i.country || '')}${mine.includes(i.id) ? ' · <span class="mine">★ your vote</span>' : ''}</small></td><td class="hide-s">${esc(i.lever)}</td><td class="hide-s">${esc(i.dept)}</td><td>${chip(sz[0], sz[1], sz[2])}</td><td class="num hide-s ctyv">${esc(kf(num(i.fr)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.es)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.uk)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.grp)))}</td><td class="num">${esc(kf(total(i)))}</td><td class="hide-s">${i.complexity != null && i.complexity !== '' ? chip(i.complexity + '/5 · ' + cx[0], cx[1], cx[2]) : ''}</td><td class="num">${vc[i.id] || 0}</td></tr>`;
+    return `<tr data-id="${esc(i.id)}" class="${i.id === S.sel ? 'sel' : ''}" tabindex="0"><td class="it"><b>${esc(i.title)}</b><small>${esc(i.id)} · ${esc(i.country || '')}${mine.includes(i.id) ? ' · <span class="mine">★ your vote</span>' : ''}</small></td><td class="hide-s">${esc(i.lever)}</td><td class="hide-s">${esc(i.dept)}</td><td>${typeChip(i.ideaType)}</td><td>${chip(sz[0], sz[1], sz[2])}</td><td class="num hide-s ctyv">${esc(kf(num(i.fr)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.es)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.uk)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.grp)))}</td><td class="num">${esc(kf(total(i)))}</td><td class="hide-s">${i.complexity != null && i.complexity !== '' ? chip(i.complexity + '/5 · ' + cx[0], cx[1], cx[2]) : ''}</td><td class="num">${vc[i.id] || 0}</td></tr>`;
   }).join('') || '';
-  if (S.loaded && !L.length) $('#rows').innerHTML = '<tr><td colspan="11" class="empty">No idea matches these filters.</td></tr>';
+  if (S.loaded && !L.length) $('#rows').innerHTML = '<tr><td colspan="12" class="empty">No idea matches these filters.</td></tr>';
 }
 function showTip(tr) {
   const i = S.ideas.find((x) => x.id === tr.dataset.id), tip = $('#tip');
@@ -405,8 +408,8 @@ $('#scrim').addEventListener('click', () => (location.hash = 'ideas'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash.startsWith('#idea-')) location.hash = 'ideas'; });
 $('#rows').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (tr) location.hash = 'idea-' + tr.dataset.id; });
 $('#rows').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-id]'); if (tr) location.hash = 'idea-' + tr.dataset.id; } });
-['#fq', '#fLever', '#fDept', '#fCtry', '#fSize', '#fCx', '#fMine', '#fSort'].forEach((s) => $(s).addEventListener('input', renderList));
-$('#fReset').addEventListener('click', () => { ['#fq', '#fLever', '#fDept', '#fCtry', '#fSize', '#fCx', '#fMine'].forEach((s) => ($(s).value = '')); $('#fSort').value = 'savings'; renderList(); });
+['#fq', '#fLever', '#fDept', '#fCtry', '#fType', '#fSize', '#fCx', '#fMine', '#fSort'].forEach((s) => $(s).addEventListener('input', renderList));
+$('#fReset').addEventListener('click', () => { ['#fq', '#fLever', '#fDept', '#fCtry', '#fType', '#fSize', '#fCx', '#fMine'].forEach((s) => ($(s).value = '')); $('#fSort').value = 'savings'; renderList(); });
 
 /* ---------- detail ---------- */
 function renderDetail(force) {
@@ -421,7 +424,7 @@ function renderDetail(force) {
   const vc = voteCounts(), mv = myVote(), mine = mv.ideas || [], voted = mine.includes(i.id);
   const sz = SIZES[i.size] || [''];
   const cx = cxi(i.complexity);
-  const facts = [['Department', i.dept], ['BU', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
+  const facts = [['Idea type', i.ideaType], ['Department', i.dept], ['BU', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
   const cms = S.comments.filter((c) => c.ideaId === i.id).sort((a, b) => a.at - b.at);
   const eds = S.edits.filter((c) => c.ideaId === i.id).sort((a, b) => b.at - a.at);
   const voter = S.voter || mv.country || '';
@@ -549,7 +552,7 @@ $('#sf').addEventListener('submit', async (e) => {
   try {
     let id = 'BFP-' + String(n).padStart(2, '0');
     while ((await db.doc('ideas/' + id).get()).exists) { n++; id = 'BFP-' + String(n).padStart(2, '0'); }
-    await db.doc('ideas/' + id).set({ num: n, title: f.title.value.trim(), desc: f.desc.value.trim(), details: f.details.value.trim() || null, dept: f.dept.value, country: f.country.value, lever: sel.lever, scope: f.scope.value || null, savingType: f.savingType.value || null, size: sel.size, complexity: sel.complexity, lead: f.lead.value.trim() || null, categories: null, createdBy: S.me, createdAt: Date.now() });
+    await db.doc('ideas/' + id).set({ num: n, ideaType: 'New', title: f.title.value.trim(), desc: f.desc.value.trim(), details: f.details.value.trim() || null, dept: f.dept.value, country: f.country.value, lever: sel.lever, scope: f.scope.value || null, savingType: f.savingType.value || null, size: sel.size, complexity: sel.complexity, lead: f.lead.value.trim() || null, categories: null, createdBy: S.me, createdAt: Date.now() });
     const sc = {}; for (const k of ['fr', 'es', 'uk', 'grp']) if (num(f[k].value)) sc[k] = num(f[k].value);
     const hasS = Object.keys(sc).length;
     if (hasS && S.admin) await applySavings(id, sc);
