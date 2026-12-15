@@ -86,8 +86,8 @@ main{padding-block:28px 64px}
     </div>
     <div class="grid3">
       <div class="card"><h2 style="font-size:20px">Potential saving</h2><div id="dSize"></div></div>
-      <div class="card"><h2 style="font-size:20px">Estimated savings by country</h2><div class="bars" id="dSav"></div><p class="mut" style="font-size:12px;margin:12px 0 0" id="dSavNote"></p></div>
-      <div class="card"><h2 style="font-size:20px">Ideas by country</h2><div class="bars" id="dCtry"></div></div>
+      <div class="card"><h2 style="font-size:20px">Estimated savings by BU</h2><div class="bars" id="dSav"></div><p class="mut" style="font-size:12px;margin:12px 0 0" id="dSavNote"></p></div>
+      <div class="card"><h2 style="font-size:20px">Ideas by BU</h2><div class="bars" id="dCtry"></div></div>
     </div>
     <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))">
       <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:20px">Voting results – most backed ideas</h2><a href="#ideas" style="color:inherit;font-weight:600;font-size:14px">See all ideas →</a></div><div id="dTop" style="margin-top:8px"></div></div>
@@ -124,7 +124,7 @@ aside.detail.open{transform:none}
 .xbtn{align-self:flex-end;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px;line-height:1;flex:none}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fact{background:var(--soft);border-radius:10px;padding:9px 12px;font-size:14px}.fact small{display:block;color:var(--mut);font-size:12px}
-.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .sv div{padding:9px 12px;border-right:1px solid var(--line)}.sv div:last-child{background:var(--g);color:#fff;border:0}
 .sv small{display:block;font-size:12px;opacity:.85}.sv b{display:block;min-height:22px;font-size:16px}
 .cty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -152,7 +152,7 @@ aside.detail.open{transform:none}
       <label class="fl wide">Search<input type="search" id="fq" placeholder="Keyword or idea ID"></label>
       <label class="fl">Lever<select id="fLever"></select></label>
       <label class="fl">Department<select id="fDept"></select></label>
-      <label class="fl">Country<select id="fCtry"></select></label>
+      <label class="fl">BU<select id="fCtry"></select></label>
       <label class="fl">Potential saving<select id="fSize"><option value="">All</option><option>Big</option><option>Medium</option><option>Small</option></select></label>
       <label class="fl">Complexity<select id="fCx"><option value="">All</option><option value="Easy">Easy (1–2)</option><option value="Moderate">Moderate (2.5–3)</option><option value="Difficult">Difficult (4–5)</option></select></label>
       <label class="fl">Show<select id="fMine"><option value="">All ideas</option><option value="mine">My votes only</option></select></label>
@@ -163,7 +163,7 @@ aside.detail.open{transform:none}
       <div class="card listbox">
         <div style="padding:14px 16px;font-size:13px" class="mut" id="count">Loading ideas…</div>
         <div class="tblw"><table>
-          <thead><tr><th class="ttl">Idea</th><th class="hide-s">Lever</th><th class="hide-s">Department</th><th>Potential</th><th class="hide-s" style="text-align:right">France</th><th class="hide-s" style="text-align:right">Spain</th><th class="hide-s" style="text-align:right">UK</th><th style="text-align:right">Est. savings</th><th class="hide-s">Complexity</th><th style="text-align:right">Votes</th></tr></thead>
+          <thead><tr><th class="ttl">Idea</th><th class="hide-s">Lever</th><th class="hide-s">Department</th><th>Potential</th><th class="hide-s" style="text-align:right">France</th><th class="hide-s" style="text-align:right">Spain</th><th class="hide-s" style="text-align:right">UK</th><th class="hide-s" style="text-align:right">GROUP</th><th style="text-align:right">Est. savings</th><th class="hide-s">Complexity</th><th style="text-align:right">Votes</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
       </div>
@@ -191,7 +191,7 @@ aside.detail.open{transform:none}
       <form class="form" id="sf" novalidate>
         <div class="card"><h2><span>1</span> · About you</h2>
           <div class="row">
-            <label class="lb">Country <small>Required</small><select name="country" required><option value="">Select…</option><option>France</option><option>UK</option><option>Spain</option></select></label>
+            <label class="lb">BU <small>Required</small><select name="country" required><option value="">Select…</option><option>France</option><option>UK</option><option>Spain</option><option>GROUP</option></select></label>
             <label class="lb">Department <small>Required</small><select name="dept" required><option value="">Select…</option><option>Continuous Improvement</option><option>Engineering</option><option>Finance</option><option>NPD</option><option>Quality</option><option>Safety &amp; Environment</option><option>Site</option><option>Supply Chain</option><option>Other</option></select></label>
           </div>
         </div>
@@ -202,11 +202,12 @@ aside.detail.open{transform:none}
         </div>
         <div class="card"><h2><span>3</span> · Value of the idea</h2>
           <div class="lb">Potential saving <small>Required</small><div class="opts" id="sSize"></div></div>
-          <div class="lb">Estimated savings per country <small>k€ per year · leave empty if unknown · figures are shown once validated</small></div>
+          <div class="lb">Estimated savings per BU <small>k€ per year · leave empty if unknown · figures are shown once validated</small></div>
           <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
             <label class="lb">France<input name="fr" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
             <label class="lb">Spain<input name="es" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
             <label class="lb">UK<input name="uk" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
+            <label class="lb">GROUP<input name="grp" type="number" min="0" step="any" inputmode="decimal" placeholder="k€"></label>
             <div class="tot"><small>Total estimated</small><b id="sTot"></b></div>
           </div>
           <div class="row">
@@ -224,7 +225,7 @@ aside.detail.open{transform:none}
       </form>
       <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
         <div class="card" style="background:var(--ytint)"><h3 style="font-size:17px">What makes a strong idea</h3><ul style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>One clear change, not a list of problems</li><li>A first figure, even a rough one</li><li>The sites, lines or products concerned</li><li>Who would need to be involved</li></ul></div>
-        <div class="card"><h3 style="font-size:17px">What happens next</h3><ol style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>Your idea appears in the list straight away</li><li>Colleagues in France, the UK and Spain vote (10 votes each)</li><li>Anyone can complete the savings or comment</li><li>The most backed ideas go to the steering committee</li></ol></div>
+        <div class="card"><h3 style="font-size:17px">What happens next</h3><ol style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7"><li>Your idea appears in the list straight away</li><li>Colleagues from every BU (France, UK, Spain, GROUP) vote (10 votes each)</li><li>Anyone can complete the savings or comment</li><li>The most backed ideas go to the steering committee</li></ol></div>
       </aside>
     </div>
   </section>
@@ -236,12 +237,12 @@ aside.detail.open{transform:none}
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MAXV = 10;
-const COUNTRIES = ['France', 'UK', 'Spain'];
+const COUNTRIES = ['France', 'UK', 'Spain', 'GROUP'];
 const LEVERS = ['Process optimization', 'Negotiation & tender', 'Specification & standardisation', 'Sourcing & logistics', 'Tool'];
 const SIZES = { Big: ['Big (>€150k)', '#0F524D', '#FFFFFF'], Medium: ['Medium (€50–150k)', '#FEC526', '#0F524D'], Small: ['Small (<€50k)', '#E3ECEA', '#0F524D'] };
 const SRANK = { Big: 3, Medium: 2, Small: 1 };
 const num = (v) => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : null; };
-const total = (i) => (num(i.fr) || 0) + (num(i.es) || 0) + (num(i.uk) || 0);
+const total = (i) => (num(i.fr) || 0) + (num(i.es) || 0) + (num(i.uk) || 0) + (num(i.grp) || 0);
 const kf = (v) => (v ? '€' + Math.round(v).toLocaleString('en-GB') + 'k' : '');
 const cxi = (c) => (c == null || c === '' ? ['—', '#E3ECEA', '#0F524D'] : c <= 2 ? ['Easy', '#DDEFE3', '#1F5229'] : c <= 3 ? ['Moderate', '#FFF1C2', '#5C4300'] : ['Difficult', '#FFE0CC', '#8A2C00']);
 const chip = (t, bg, fg) => `<span class="chip" style="background:${bg};color:${fg}">${esc(t)}</span>`;
@@ -262,14 +263,14 @@ async function names(ids) {
 const nm = (id) => (id === S.me ? 'You' : people[id] || S.names[id] || 'A colleague');
 
 /* ---------- savings (validated figures live in savings/<ideaId>, written by the owner only) ---------- */
-const SK = { fr: 'France', es: 'Spain', uk: 'UK' };
-function merge() { S.ideas = S.raw.map((d) => { const v = S.sav.get(d.id) || {}; return Object.assign({}, d, { fr: num(v.fr), es: num(v.es), uk: num(v.uk) }); }); }
+const SK = { fr: 'France', es: 'Spain', uk: 'UK', grp: 'GROUP' };
+function merge() { S.ideas = S.raw.map((d) => { const v = S.sav.get(d.id) || {}; return Object.assign({}, d, { fr: num(v.fr), es: num(v.es), uk: num(v.uk), grp: num(v.grp) }); }); }
 const pending = (id) => S.props.filter((p) => p.status === 'pending' && (!id || p.ideaId === id)).sort((a, b) => a.at - b.at);
 const fmtK = (v) => (num(v) ? Math.round(num(v)).toLocaleString('en-GB') + ' k€' : 'empty');
 const propLine = (p) => Object.keys(p.changes || {}).map((k) => `${SK[k]}: ${fmtK((p.old || {})[k])} → ${fmtK(p.changes[k])}`).join(' · ');
 async function applySavings(ideaId, changes, note) {
   const cur = S.sav.get(ideaId) || {};
-  const next = { fr: num(cur.fr), es: num(cur.es), uk: num(cur.uk) };
+  const next = { fr: num(cur.fr), es: num(cur.es), uk: num(cur.uk), grp: num(cur.grp) };
   for (const k of Object.keys(changes)) next[k] = num(changes[k]);
   await db.doc('savings/' + ideaId).set(Object.assign(next, { updatedBy: S.me, updatedAt: Date.now() }));
   await db.collection('edits').doc(rid()).set({ ideaId, by: S.me, at: Date.now(), changes: Object.keys(changes).map((k) => `Savings ${SK[k]}: ${fmtK(cur[k])} → ${fmtK(changes[k])}${note ? ' (' + note + ')' : ''}`) });
@@ -339,17 +340,17 @@ function renderDash() {
   const n = I.length || 1;
   $('#dSize').innerHTML = `<div class="stackbar">${['Big', 'Medium', 'Small'].map((k) => `<i style="width:${((sz[k] || 0) / n) * 100}%;background:${k === 'Big' ? 'var(--g)' : k === 'Medium' ? 'var(--y)' : 'var(--o)'}"></i>`).join('')}</div>` +
     ['Big', 'Medium', 'Small'].map((k) => `<div class="leg"><span><i class="sw" style="background:${k === 'Big' ? 'var(--g)' : k === 'Medium' ? 'var(--y)' : 'var(--o)'}"></i>${SIZES[k][0]}</span><b>${sz[k] || 0}</b></div>`).join('');
-  const sv = { France: 0, UK: 0, Spain: 0 };
-  for (const i of I) { sv.France += num(i.fr) || 0; sv.UK += num(i.uk) || 0; sv.Spain += num(i.es) || 0; }
+  const sv = { France: 0, UK: 0, Spain: 0, GROUP: 0 };
+  for (const i of I) { sv.France += num(i.fr) || 0; sv.UK += num(i.uk) || 0; sv.Spain += num(i.es) || 0; sv.GROUP += num(i.grp) || 0; }
   bars($('#dSav'), sv, 'var(--o)', (v) => kf(v) || '€0k');
   $('#dSavNote').textContent = `Sum of the ${costed.length} costed ideas · total ${kf(tot) || '€0k'}`;
   const top = I.filter((i) => vc[i.id]).sort((a, b) => vc[b.id] - vc[a.id] || total(b) - total(a)).slice(0, 5);
   const mx = top.length ? vc[top[0].id] : 1;
   $('#dTop').innerHTML = top.length ? top.map((i, k) => `<div class="rank"><span class="no">${k + 1}</span><div style="display:flex;flex-direction:column;gap:5px"><a href="#idea-${esc(i.id)}">${esc(i.title)}</a><small class="mut">${esc(i.id)} · ${esc(i.lever)} · ${esc(i.dept)} · ${esc(kf(total(i)) || (SIZES[i.size] || [''])[0])}</small><span class="tr" style="height:8px;border-radius:4px;background:var(--soft);display:block"><i style="display:block;height:8px;border-radius:4px;background:var(--g);width:${(vc[i.id] / mx) * 100}%"></i></span></div><b style="font-size:18px;white-space:nowrap">${vc[i.id]} <small class="mut" style="font-weight:400;font-size:12px">votes</small></b></div>`).join('') : '<p class="empty">No votes yet. Open an idea in “Ideas &amp; voting” to cast the first one.</p>';
-  const bc = { France: 0, UK: 0, Spain: 0 };
+  const bc = { France: 0, UK: 0, Spain: 0, GROUP: 0 };
   for (const v of voters) if (v.country in bc) bc[v.country]++;
   const vn = voters.length || 1;
-  const col = { France: 'var(--g)', UK: 'var(--y)', Spain: 'var(--o)' };
+  const col = { France: 'var(--g)', UK: 'var(--y)', Spain: 'var(--o)', GROUP: '#8FA9A4' };
   $('#dVoters').innerHTML = `<div style="font-size:44px;font-weight:700;line-height:1;margin-top:12px">${voters.length} <span class="mut" style="font-size:15px;font-weight:500">voters</span></div><div class="stackbar">${COUNTRIES.map((c) => `<i style="width:${(bc[c] / vn) * 100}%;background:${col[c]}"></i>`).join('')}</div>` +
     COUNTRIES.map((c) => `<div class="leg"><span><i class="sw" style="background:${col[c]}"></i>${c}</span><b>${bc[c]}</b></div>`).join('');
 }
@@ -372,9 +373,9 @@ function renderList() {
   $('#count').innerHTML = S.loaded ? `Showing <b>${L.length}</b> of ${S.ideas.length} ideas · hover for the initiative, click to open the detail` : 'Loading ideas…';
   $('#rows').innerHTML = L.map((i) => {
     const sz = SIZES[i.size] || ['—', '#E3ECEA', '#0F524D'], cx = cxi(i.complexity);
-    return `<tr data-id="${esc(i.id)}" class="${i.id === S.sel ? 'sel' : ''}" tabindex="0"><td class="it"><b>${esc(i.title)}</b><small>${esc(i.id)} · ${esc(i.country || '')}${mine.includes(i.id) ? ' · <span class="mine">★ your vote</span>' : ''}</small></td><td class="hide-s">${esc(i.lever)}</td><td class="hide-s">${esc(i.dept)}</td><td>${chip(sz[0], sz[1], sz[2])}</td><td class="num hide-s ctyv">${esc(kf(num(i.fr)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.es)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.uk)))}</td><td class="num">${esc(kf(total(i)))}</td><td class="hide-s">${i.complexity != null && i.complexity !== '' ? chip(i.complexity + '/5 · ' + cx[0], cx[1], cx[2]) : ''}</td><td class="num">${vc[i.id] || 0}</td></tr>`;
+    return `<tr data-id="${esc(i.id)}" class="${i.id === S.sel ? 'sel' : ''}" tabindex="0"><td class="it"><b>${esc(i.title)}</b><small>${esc(i.id)} · ${esc(i.country || '')}${mine.includes(i.id) ? ' · <span class="mine">★ your vote</span>' : ''}</small></td><td class="hide-s">${esc(i.lever)}</td><td class="hide-s">${esc(i.dept)}</td><td>${chip(sz[0], sz[1], sz[2])}</td><td class="num hide-s ctyv">${esc(kf(num(i.fr)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.es)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.uk)))}</td><td class="num hide-s ctyv">${esc(kf(num(i.grp)))}</td><td class="num">${esc(kf(total(i)))}</td><td class="hide-s">${i.complexity != null && i.complexity !== '' ? chip(i.complexity + '/5 · ' + cx[0], cx[1], cx[2]) : ''}</td><td class="num">${vc[i.id] || 0}</td></tr>`;
   }).join('') || '';
-  if (S.loaded && !L.length) $('#rows').innerHTML = '<tr><td colspan="10" class="empty">No idea matches these filters.</td></tr>';
+  if (S.loaded && !L.length) $('#rows').innerHTML = '<tr><td colspan="11" class="empty">No idea matches these filters.</td></tr>';
 }
 function showTip(tr) {
   const i = S.ideas.find((x) => x.id === tr.dataset.id), tip = $('#tip');
@@ -416,7 +417,7 @@ function renderDetail(force) {
   const vc = voteCounts(), mv = myVote(), mine = mv.ideas || [], voted = mine.includes(i.id);
   const sz = SIZES[i.size] || [''];
   const cx = cxi(i.complexity);
-  const facts = [['Department', i.dept], ['Country', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
+  const facts = [['Department', i.dept], ['BU', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
   const cms = S.comments.filter((c) => c.ideaId === i.id).sort((a, b) => a.at - b.at);
   const eds = S.edits.filter((c) => c.ideaId === i.id).sort((a, b) => b.at - a.at);
   const voter = S.voter || mv.country || '';
@@ -426,7 +427,7 @@ function renderDetail(force) {
     ${i.details ? `<p style="margin:0;font-size:13px;background:var(--ytint);border-radius:10px;padding:10px 12px;white-space:pre-wrap"><b>Notes · </b>${esc(i.details)}</p>` : ''}
     <div class="facts">${facts.map((f) => `<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:6px">Estimated savings (k€ per year)</div>
-    <div class="sv">${[['France', i.fr], ['Spain', i.es], ['UK', i.uk]].map((c) => `<div><small>${c[0]}</small><b>${num(c[1]) ? Math.round(num(c[1])).toLocaleString('en-GB') : ''}</b></div>`).join('')}<div><small>Total</small><b>${total(i) ? Math.round(total(i)).toLocaleString('en-GB') : ''}</b></div></div></div>`;
+    <div class="sv">${[['France', i.fr], ['Spain', i.es], ['UK', i.uk], ['GROUP', i.grp]].map((c) => `<div><small>${c[0]}</small><b>${num(c[1]) ? Math.round(num(c[1])).toLocaleString('en-GB') : ''}</b></div>`).join('')}<div><small>Total</small><b>${total(i) ? Math.round(total(i)).toLocaleString('en-GB') : ''}</b></div></div></div>`;
   const pp = pending(i.id);
   if (pp.length) html += `<div class="pend"><b>Savings change${pp.length > 1 ? 's' : ''} awaiting validation</b>${pp.map((p) => `<div>${esc(propLine(p))}<br><small>Proposed by ${esc(nm(p.by))} on ${esc(when(p.at))}${p.note ? ' · “' + esc(p.note) + '”' : ''}</small>${S.admin ? `<div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn" data-dec="no" data-pid="${esc(p.pid)}">Reject</button><button type="button" class="btn pri" data-dec="ok" data-pid="${esc(p.pid)}">Validate</button></div>` : ''}</div>`).join('')}</div>`;
   if (S.editing) {
@@ -436,6 +437,7 @@ function renderDetail(force) {
       <label>Savings France (k€)<input name="fr" type="number" min="0" step="any" value="${esc(num(i.fr) ?? '')}"></label>
       <label>Savings Spain (k€)<input name="es" type="number" min="0" step="any" value="${esc(num(i.es) ?? '')}"></label>
       <label>Savings UK (k€)<input name="uk" type="number" min="0" step="any" value="${esc(num(i.uk) ?? '')}"></label>
+      <label>Savings GROUP (k€)<input name="grp" type="number" min="0" step="any" value="${esc(num(i.grp) ?? '')}"></label>
       ${S.admin ? '' : '<p class="note full" style="margin:0">Changes to the savings figures are sent for validation before they appear. Other changes are saved straight away.</p><label class="full">Basis for the savings figures (optional)<input name="snote" maxlength="200" placeholder="e.g. supplier quote, volume × price gap"></label>'}
       <label>Potential saving<select name="size">${Object.keys(SIZES).map((k) => `<option value="${k}" ${i.size === k ? 'selected' : ''}>${SIZES[k][0]}</option>`).join('')}</select></label>
       <label>Complexity (1–5)<select name="complexity"><option value="">—</option>${[1, 2, 2.5, 3, 4, 5].map((c) => `<option ${Number(i.complexity) === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
@@ -448,7 +450,7 @@ function renderDetail(force) {
   }
   html += `<div class="votebox"><h3 style="font-size:17px">Vote for this idea</h3>
     <div class="quota"><span>You have used <b>${mine.length} of ${MAXV}</b> votes</span><span class="dots">${Array.from({ length: MAXV }, (_, k) => `<i class="${k < mine.length ? 'on' : ''}"></i>`).join('')}</span></div>
-    <span class="mut" style="font-size:13px">1 · Select your country</span>
+    <span class="mut" style="font-size:13px">1 · Select your BU</span>
     <div class="cty">${COUNTRIES.map((c) => `<button type="button" data-c="${c}" aria-pressed="${voter === c}">${c}</button>`).join('')}</div>
     <span class="mut" style="font-size:13px">2 · ${voted ? 'Your vote is recorded' : 'Confirm your vote'}</span>
     ${voted ? `<div style="display:flex;gap:10px"><div class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;background:#DDEFE3;color:#1F5229;border-color:#DDEFE3">✓ Voted · ${esc(mv.country)}</div><button type="button" class="btn" id="unvote">Remove my vote</button></div>`
@@ -470,7 +472,7 @@ $('#detail').addEventListener('click', async (e) => {
   if (t.id === 'edCancel') { S.editing = false; renderDetail(true); }
   if (t.id === 'vote') {
     const mv = myVote(), c = S.voter || mv.country;
-    if (!c) { flash('Select your country first.'); return; }
+    if (!c) { flash('Select your BU first.'); return; }
     if (mv.ideas.length >= MAXV) return;
     await saveVote([...mv.ideas, S.sel], c);
   }
@@ -495,7 +497,7 @@ $('#detail').addEventListener('submit', async (e) => {
       if (String(nv ?? '') !== String(ov ?? '')) { up[k] = nv; changes.push(['desc', 'details'].includes(k) ? labels[k] + ' updated' : `${labels[k]}: ${ov ?? '—'} → ${nv ?? '—'}`); }
     }
     const sc = {}, old = {};
-    for (const k of ['fr', 'es', 'uk']) { const nv = num(fd.get(k)), ov = num(i[k]); if ((nv ?? '') !== (ov ?? '')) { sc[k] = nv; old[k] = ov; } }
+    for (const k of ['fr', 'es', 'uk', 'grp']) { const nv = num(fd.get(k)), ov = num(i[k]); if ((nv ?? '') !== (ov ?? '')) { sc[k] = nv; old[k] = ov; } }
     const hasS = Object.keys(sc).length;
     if (!changes.length && !hasS) { S.editing = false; renderDetail(true); return; }
     try {
@@ -529,12 +531,12 @@ function renderForm() {
   opts($('#sCx'), 'complexity', [[1, '1 · Easy'], [2, '2'], [3, '3 · Moderate'], [4, '4'], [5, '5 · Difficult']]);
 }
 [['#sLever', 'lever'], ['#sSize', 'size'], ['#sCx', 'complexity']].forEach(([s, k]) => $(s).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sel[k] = k === 'complexity' ? Number(b.dataset.v) : b.dataset.v; renderForm(); }));
-$('#sf').addEventListener('input', () => { const f = $('#sf'); const t = ['fr', 'es', 'uk'].reduce((a, k) => a + (num(f[k].value) || 0), 0); $('#sTot').textContent = kf(t); });
+$('#sf').addEventListener('input', () => { const f = $('#sf'); const t = ['fr', 'es', 'uk', 'grp'].reduce((a, k) => a + (num(f[k].value) || 0), 0); $('#sTot').textContent = kf(t); });
 $('#sf').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target, err = $('#sErr');
   const miss = [];
-  if (!f.country.value) miss.push('country'); if (!f.dept.value) miss.push('department'); if (!f.title.value.trim()) miss.push('title'); if (!sel.lever) miss.push('lever type'); if (!f.desc.value.trim()) miss.push('description'); if (!sel.size) miss.push('potential saving');
+  if (!f.country.value) miss.push('BU'); if (!f.dept.value) miss.push('department'); if (!f.title.value.trim()) miss.push('title'); if (!sel.lever) miss.push('lever type'); if (!f.desc.value.trim()) miss.push('description'); if (!sel.size) miss.push('potential saving');
   if (miss.length) { err.textContent = 'Please complete: ' + miss.join(', ') + '.'; return; }
   if (!db) { err.textContent = 'The platform is not connected. Reload the page and try again.'; return; }
   err.textContent = '';
@@ -544,7 +546,7 @@ $('#sf').addEventListener('submit', async (e) => {
     let id = 'BFP-' + String(n).padStart(2, '0');
     while ((await db.doc('ideas/' + id).get()).exists) { n++; id = 'BFP-' + String(n).padStart(2, '0'); }
     await db.doc('ideas/' + id).set({ num: n, title: f.title.value.trim(), desc: f.desc.value.trim(), details: f.details.value.trim() || null, dept: f.dept.value, country: f.country.value, lever: sel.lever, scope: f.scope.value || null, savingType: f.savingType.value || null, size: sel.size, complexity: sel.complexity, lead: f.lead.value.trim() || null, categories: null, createdBy: S.me, createdAt: Date.now() });
-    const sc = {}; for (const k of ['fr', 'es', 'uk']) if (num(f[k].value)) sc[k] = num(f[k].value);
+    const sc = {}; for (const k of ['fr', 'es', 'uk', 'grp']) if (num(f[k].value)) sc[k] = num(f[k].value);
     const hasS = Object.keys(sc).length;
     if (hasS && S.admin) await applySavings(id, sc);
     if (hasS && !S.admin) await db.collection('proposals').doc(rid()).set({ ideaId: id, by: S.me, at: Date.now(), status: 'pending', changes: sc, old: {}, note: f.details.value.trim().slice(0, 200) || null });
