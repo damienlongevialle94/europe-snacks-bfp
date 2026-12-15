@@ -55,7 +55,7 @@ nav a.out{border-color:#0F524D}
 <div class="wrap" id="status" style="padding-top:16px" role="status"></div>
 
 <style>
-main{padding-block:28px 64px}
+main{padding-block:20px 220px}
 .view{display:none;flex-direction:column;gap:20px}.view.on{display:flex}
 .h1{font-size:clamp(28px,3vw,36px);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -97,8 +97,11 @@ main{padding-block:28px 64px}
 
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.fl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--mut);flex:1 1 150px}
-.fl.wide{flex:2 1 220px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mut);flex:1 1 105px}
+.fl.wide{flex:1.6 1 150px}
+.card.filters{padding:12px 14px;gap:8px}
+.filters input,.filters select{height:36px;font-size:14px;padding:0 8px}
+.filters .btn{height:36px}
 input,select,textarea{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);width:100%}
 textarea{height:auto;padding:10px 12px;resize:vertical}
 .btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
@@ -140,7 +143,8 @@ aside.detail.open{transform:none}
 .note{font-size:12px;color:var(--mut)}
 .tip{position:fixed;z-index:50;max-width:min(460px,calc(100vw - 24px));background:var(--g);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
 .tip.on{opacity:1}.tip b{display:block;color:var(--y);font-size:12px;margin-bottom:4px}
-.queue{border:2px solid var(--o);display:flex;flex-direction:column;gap:4px}.queue[hidden]{display:none}
+.queue{border:2px solid var(--o);display:flex;flex-direction:column;gap:4px}
+.queue.small{padding:8px 14px;border-width:1px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px}.queue[hidden]{display:none}
 .qrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .pend{background:#FFE0CC;color:#5A1F00;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px}
 @media(max-width:600px){.facts,.ed{grid-template-columns:1fr}.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}}
@@ -287,8 +291,8 @@ function renderQueue() {
   const el = $('#queue'); if (!el) return;
   const P = pending();
   if (!S.admin) { el.hidden = true; el.innerHTML = ''; return; }
-  if (!P.length) { el.hidden = false; el.innerHTML = '<h2 style="font-size:18px">Savings awaiting your validation (0)</h2><p class="note" style="margin:0">You are signed in as a validator. Savings figures proposed by participants will appear here.</p>'; return; }
-  el.hidden = false;
+  if (!P.length) { el.hidden = false; el.classList.add('small'); el.innerHTML = '<b>✓ Validator</b><span class="note">No savings figures awaiting your validation.</span>'; return; }
+  el.hidden = false; el.classList.remove('small');
   el.innerHTML = `<h2 style="font-size:18px">Savings awaiting your validation (${P.length})</h2>` + P.map((p) => { const i = S.ideas.find((x) => x.id === p.ideaId); return `<div class="qrow"><div><a href="#idea-${esc(p.ideaId)}" style="color:inherit;font-weight:600">${esc(p.ideaId)} · ${esc(i ? i.title : '')}</a><div style="font-size:14px">${esc(propLine(p))}</div><small class="mut">Proposed by ${esc(nm(p.by))} on ${esc(when(p.at))}${p.note ? ' · “' + esc(p.note) + '”' : ''}</small></div><div style="display:flex;gap:8px"><button type="button" class="btn" data-dec="no" data-pid="${esc(p.pid)}">Reject</button><button type="button" class="btn pri" data-dec="ok" data-pid="${esc(p.pid)}">Validate</button></div></div>`; }).join('');
   names(P.map((p) => p.by));
 }
