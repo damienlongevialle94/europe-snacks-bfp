@@ -671,9 +671,10 @@ function makeDb(back) {
       main.style.display = 'none';
       await new Promise((resolve) => {
         status(`<h2 style="font-size:22px">Welcome to Europe Snacks BFP</h2>
-          <p class="mut" style="margin:6px 0 14px">Enter your name to browse the ideas, vote and comment. Your name is shown with your comments.</p>
+          <p class="mut" style="margin:6px 0 14px">Enter your name and the access code to browse the ideas, vote and comment. Your name is shown with your comments.</p>
           <form id="lg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
             <label class="lb" style="flex:1 1 240px">Your name<input name="n" required maxlength="60" autocomplete="name" placeholder="First and last name"></label>
+            <label class="lb" style="flex:1 1 180px">Access code<input name="c" type="password" required maxlength="60" autocomplete="off" placeholder="Code shared by the BFP team"></label>
             <button class="btn pri" type="submit">Enter the platform</button>
           </form>
           <details style="margin-top:14px"><summary class="note" style="cursor:pointer">Validator sign-in (by e-mail)</summary>
@@ -689,9 +690,12 @@ function makeDb(back) {
           <p id="lgMsg" class="mine" role="alert" style="margin:10px 0 0"></p>`);
         $('#lg').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const n = e.target.n.value.trim(); if (!n) return;
+          const n = e.target.n.value.trim(), code = e.target.c.value.trim(); if (!n || !code) return;
+          $('#lgMsg').textContent = 'Checking…';
           const { error } = await sb.auth.signInAnonymously({ options: { data: { name: n } } });
-          if (error) $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; else resolve();
+          if (error) { $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; return; }
+          const { data: ok } = await sb.rpc('join_bfp', { code });
+          if (ok) resolve(); else { try { await sb.auth.signOut(); } catch (x) {} $('#lgMsg').textContent = 'Wrong access code. Please check it and try again.'; }
         });
         $('#vlg').addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -704,6 +708,29 @@ function makeDb(back) {
           if (error) $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; else resolve();
         });
         if (/error_code=otp_expired/.test(location.hash)) { $('#vlg').closest('details').open = true; $('#lgMsg').textContent = 'That sign-in link had already been used (often by the e-mail security filter). Sign in with your validator password instead.'; history.replaceState(null, '', location.pathname); }
+      });
+      main.style.display = '';
+    }
+    let member = false;
+    try { const { data } = await sb.rpc('is_member'); member = !!data; } catch (e) {}
+    if (!member) {
+      main.style.display = 'none';
+      await new Promise((resolve) => {
+        status(`<h2 style="font-size:22px">Access code required</h2>
+          <p class="mut" style="margin:6px 0 14px">Europe Snacks BFP is now protected. Enter the access code shared by the BFP team.</p>
+          <form id="cg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label class="lb" style="flex:1 1 240px">Access code<input name="c" type="password" required maxlength="60" autocomplete="off"></label>
+            <button class="btn pri" type="submit">Continue</button>
+            <button class="btn" type="button" id="cgOut">Use another name</button>
+          </form>
+          <p id="cgMsg" class="mine" role="alert" style="margin:10px 0 0"></p>`);
+        $('#cg').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          $('#cgMsg').textContent = 'Checking…';
+          const { data: ok } = await sb.rpc('join_bfp', { code: e.target.c.value.trim() });
+          if (ok) resolve(); else $('#cgMsg').textContent = 'Wrong access code. Please check it and try again.';
+        });
+        $('#cgOut').addEventListener('click', async () => { try { await sb.auth.signOut(); } catch (x) {} location.reload(); });
       });
       main.style.display = '';
     }
