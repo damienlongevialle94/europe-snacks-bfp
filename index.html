@@ -93,6 +93,8 @@ main{padding-block:20px 220px}
       <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:20px">Voting results – most backed ideas</h2><a href="#ideas" style="color:inherit;font-weight:600;font-size:14px">See all ideas →</a></div><div id="dTop" style="margin-top:8px"></div></div>
       <div class="card"><h2 style="font-size:20px">Voters</h2><div id="dVoters"></div></div>
     </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:20px">Votes by BU</h2><span class="mut" style="font-size:13px">Votes each idea received from each BU</span></div><div class="tblw" id="dByBu" style="margin-top:8px"></div></div>
+    <div class="card" id="dWhoCard" hidden><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2 style="font-size:20px">Who voted for what</h2><span class="mut" style="font-size:13px">Visible to the validator only</span></div><button type="button" class="btn" id="dCsv">Export to Excel (CSV)</button></div><div class="tblw" id="dWho" style="margin-top:8px"></div></div>
   </section>
 
 <style>
@@ -360,7 +362,25 @@ function renderDash() {
   const col = { France: 'var(--g)', UK: 'var(--y)', Spain: 'var(--o)', GROUP: '#8FA9A4' };
   $('#dVoters').innerHTML = `<div style="font-size:44px;font-weight:700;line-height:1;margin-top:12px">${voters.length} <span class="mut" style="font-size:15px;font-weight:500">voters</span></div><div class="stackbar">${COUNTRIES.map((c) => `<i style="width:${(bc[c] / vn) * 100}%;background:${col[c]}"></i>`).join('')}</div>` +
     COUNTRIES.map((c) => `<div class="leg"><span><i class="sw" style="background:${col[c]}"></i>${c}</span><b>${bc[c]}</b></div>`).join('');
+  const byBu = {};
+  for (const v of voters) for (const id of v.ideas || []) { const r = (byBu[id] = byBu[id] || {}); const k = COUNTRIES.includes(v.country) ? v.country : 'Not specified'; r[k] = (r[k] || 0) + 1; }
+  const vi = I.filter((i) => byBu[i.id]).sort((a, b) => vc[b.id] - vc[a.id] || total(b) - total(a));
+  const ra = 'style="text-align:right"';
+  $('#dByBu').innerHTML = vi.length ? `<table><thead><tr><th>Idea</th>${COUNTRIES.map((c) => `<th ${ra}>${c}</th>`).join('')}<th ${ra}>Total</th></tr></thead><tbody>${vi.map((i) => `<tr><td><a href="#idea-${esc(i.id)}" style="color:inherit"><b>${esc(i.id)}</b> · ${esc(i.title)}</a></td>${COUNTRIES.map((c) => `<td ${ra}>${byBu[i.id][c] || '<span class="mut">–</span>'}</td>`).join('')}<td ${ra}><b>${vc[i.id]}</b></td></tr>`).join('')}</tbody></table>` : '<p class="empty">No votes yet.</p>';
+  $('#dWhoCard').hidden = !S.admin;
+  if (S.admin) {
+    const ttl = Object.fromEntries(I.map((i) => [i.id, i.title]));
+    S.whoRows = [...S.votes.entries()].filter(([, v]) => (v.ideas || []).length).map(([uid, v]) => ({ name: people[uid] || S.names[uid] || 'Unknown', bu: v.country || (S.pbu || {})[uid] || 'Not specified', ideas: v.ideas, at: v.at })).sort((a, b) => a.bu.localeCompare(b.bu) || a.name.localeCompare(b.name));
+    $('#dWho').innerHTML = S.whoRows.length ? `<table><thead><tr><th>Voter</th><th>BU</th><th>Votes</th><th>Ideas voted for</th></tr></thead><tbody>${S.whoRows.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.bu)}</td><td>${r.ideas.length}/${MAXV}</td><td>${r.ideas.map((id) => `<a href="#idea-${esc(id)}" title="${esc(ttl[id] || '')}" style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;background:var(--soft);color:inherit;font-size:12px;font-weight:600;text-decoration:none">${esc(id)}</a>`).join('')}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">No votes yet.</p>';
+  }
 }
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#dCsv') || !S.whoRows) return;
+  const q = (s) => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+  const lines = [['Voter', 'BU', 'Idea ID', 'Idea title', 'Idea type', 'Last vote update'].map(q).join(';')];
+  for (const r of S.whoRows) for (const id of r.ideas) { const i = S.ideas.find((x) => x.id === id) || {}; lines.push([r.name, r.bu, id, i.title || '', i.ideaType || '', r.at ? new Date(r.at).toISOString().slice(0, 10) : ''].map(q).join(';')); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'Europe_Snacks_BFP_votes.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
 
 /* ---------- list ---------- */
 function fillSelect(el, vals) { const cur = el.value; el.innerHTML = '<option value="">All</option>' + vals.map((v) => `<option>${esc(v)}</option>`).join(''); el.value = vals.includes(cur) ? cur : ''; }
@@ -427,7 +447,7 @@ function renderDetail(force) {
   const facts = [['Idea type', i.ideaType], ['Department', i.dept], ['BU', i.country], ['Lever', i.lever], ['Direct / indirect', i.scope], ['Potential saving', sz[0]], ['Complexity', i.complexity != null && i.complexity !== '' ? i.complexity + ' / 5 · ' + cx[0] : ''], ['Type of savings', i.savingType], ['Lead', i.lead], ['Eligible categories', i.categories]].filter((f) => f[1]);
   const cms = S.comments.filter((c) => c.ideaId === i.id).sort((a, b) => a.at - b.at);
   const eds = S.edits.filter((c) => c.ideaId === i.id).sort((a, b) => b.at - a.at);
-  const voter = S.voter || mv.country || '';
+  const voter = S.voter || mv.country || S.bu || '';
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="mut" style="font-size:12px;font-weight:600">${esc(i.id)} · Idea detail</span><button type="button" class="xbtn" id="dClose" aria-label="Close idea detail">×</button></div>
     <h2 style="font-size:24px">${esc(i.title)}</h2>
     <p style="margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap">${esc(i.desc)}</p>
@@ -457,7 +477,7 @@ function renderDetail(force) {
   }
   html += `<div class="votebox"><h3 style="font-size:17px">Vote for this idea</h3>
     <div class="quota"><span>You have used <b>${mine.length} of ${MAXV}</b> votes</span><span class="dots">${Array.from({ length: MAXV }, (_, k) => `<i class="${k < mine.length ? 'on' : ''}"></i>`).join('')}</span></div>
-    <span class="mut" style="font-size:13px">1 · Select your BU</span>
+    <span class="mut" style="font-size:13px">1 · Your BU (change it if needed)</span>
     <div class="cty">${COUNTRIES.map((c) => `<button type="button" data-c="${c}" aria-pressed="${voter === c}">${c}</button>`).join('')}</div>
     <span class="mut" style="font-size:13px">2 · ${voted ? 'Your vote is recorded' : 'Confirm your vote'}</span>
     ${voted ? `<div style="display:flex;gap:10px"><div class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;background:#DDEFE3;color:#1F5229;border-color:#DDEFE3">✓ Voted · ${esc(mv.country)}</div><button type="button" class="btn" id="unvote">Remove my vote</button></div>`
@@ -473,12 +493,12 @@ function renderDetail(force) {
 }
 $('#detail').addEventListener('click', async (e) => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.c) { S.voter = t.dataset.c; if (myVote().ideas.length) await saveVote(myVote().ideas, t.dataset.c); renderDetail(); }
+  if (t.dataset.c) { S.voter = t.dataset.c; S.bu = t.dataset.c; if (db && S.me) db.doc('people/' + S.me).set({ name: people[S.me] || S.myName || '', bu: t.dataset.c }).catch(() => {}); if (myVote().ideas.length) await saveVote(myVote().ideas, t.dataset.c); renderDetail(); }
   if (t.id === 'dClose') { location.hash = 'ideas'; return; }
   if (t.id === 'edOpen') { S.editing = true; renderDetail(true); }
   if (t.id === 'edCancel') { S.editing = false; renderDetail(true); }
   if (t.id === 'vote') {
-    const mv = myVote(), c = S.voter || mv.country;
+    const mv = myVote(), c = S.voter || mv.country || S.bu;
     if (!c) { flash('Select your BU first.'); return; }
     if (mv.ideas.length >= MAXV) return;
     await saveVote([...mv.ideas, S.sel], c);
@@ -671,9 +691,10 @@ function makeDb(back) {
       main.style.display = 'none';
       await new Promise((resolve) => {
         status(`<h2 style="font-size:22px">Welcome to Europe Snacks BFP</h2>
-          <p class="mut" style="margin:6px 0 14px">Enter your name and the access code to browse the ideas, vote and comment. Your name is shown with your comments.</p>
+          <p class="mut" style="margin:6px 0 14px">Enter your name, your BU and the access code to browse the ideas, vote and comment. Your name is shown with your comments.</p>
           <form id="lg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
             <label class="lb" style="flex:1 1 240px">Your name<input name="n" required maxlength="60" autocomplete="name" placeholder="First and last name"></label>
+            <label class="lb" style="flex:1 1 140px">Your BU<select name="b" required><option value="">Select…</option><option>France</option><option>UK</option><option>Spain</option><option>GROUP</option></select></label>
             <label class="lb" style="flex:1 1 180px">Access code<input name="c" type="password" required maxlength="60" autocomplete="off" placeholder="Code shared by the BFP team"></label>
             <button class="btn pri" type="submit">Enter the platform</button>
           </form>
@@ -690,9 +711,9 @@ function makeDb(back) {
           <p id="lgMsg" class="mine" role="alert" style="margin:10px 0 0"></p>`);
         $('#lg').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const n = e.target.n.value.trim(), code = e.target.c.value.trim(); if (!n || !code) return;
+          const n = e.target.n.value.trim(), code = e.target.c.value.trim(), bu = e.target.b.value; if (!n || !code || !bu) return;
           $('#lgMsg').textContent = 'Checking…';
-          const { error } = await sb.auth.signInAnonymously({ options: { data: { name: n } } });
+          const { error } = await sb.auth.signInAnonymously({ options: { data: { name: n, bu } } });
           if (error) { $('#lgMsg').textContent = 'Sign-in failed: ' + error.message; return; }
           const { data: ok } = await sb.rpc('join_bfp', { code });
           if (ok) resolve(); else { try { await sb.auth.signOut(); } catch (x) {} $('#lgMsg').textContent = 'Wrong access code. Please check it and try again.'; }
@@ -734,6 +755,27 @@ function makeDb(back) {
       });
       main.style.display = '';
     }
+    let myBu = '';
+    try {
+      const u = (await sb.auth.getUser()).data.user;
+      const { data: rows } = await sb.from('records').select('col,data').in('col', ['people', 'votes']).eq('key', u.id);
+      const pr = (rows || []).find((x) => x.col === 'people'), vr = (rows || []).find((x) => x.col === 'votes');
+      myBu = (pr && pr.data && pr.data.bu) || (u.user_metadata && u.user_metadata.bu) || (vr && vr.data && vr.data.country) || '';
+    } catch (e) {}
+    if (!COUNTRIES.includes(myBu)) {
+      main.style.display = 'none';
+      myBu = await new Promise((resolve) => {
+        status(`<h2 style="font-size:22px">Which BU are you from?</h2>
+          <p class="mut" style="margin:6px 0 14px">Your BU is recorded with your votes, so results can be shown by BU.</p>
+          <form id="bg" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label class="lb" style="flex:1 1 240px">Your BU<select name="b" required><option value="">Select…</option>${COUNTRIES.map((c) => `<option>${c}</option>`).join('')}</select></label>
+            <button class="btn pri" type="submit">Continue</button>
+          </form>`);
+        $('#bg').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.b.value) resolve(e.target.b.value); });
+      });
+      main.style.display = '';
+    }
+    S.bu = myBu;
     status('');
   }
   const me = await back.me();
@@ -741,14 +783,18 @@ function makeDb(back) {
   if (sb) { const so = $('#signout'); so.hidden = false; if (me.admin) { so.textContent = '✓ Validator · Sign out'; so.style.background = '#FFF1C2'; } so.title = me.email ? 'Signed in as ' + me.email : 'Signed in as ' + (me.name || 'participant'); so.addEventListener('click', async () => { try { await sb.auth.signOut(); } catch (e) {} location.reload(); }); }
   db = makeDb(back);
   const fail = () => flash('Connection problem: some data may be out of date.');
-  db.collection('people').onSnapshot((q) => { people = Object.fromEntries(q.docs.map((d) => [d.id, d.data().name])); render(); }, fail);
+  db.collection('people').onSnapshot((q) => { people = Object.fromEntries(q.docs.map((d) => [d.id, d.data().name])); S.pbu = Object.fromEntries(q.docs.map((d) => [d.id, d.data().bu || ''])); render(); }, fail);
   db.collection('savings').onSnapshot((q) => { S.sav = new Map(q.docs.map((d) => [d.id, d.data()])); merge(); render(); }, fail);
   db.collection('proposals').onSnapshot((q) => { S.props = q.docs.map((d) => Object.assign({ pid: d.id }, d.data())); render(); }, fail);
   db.collection('ideas').onSnapshot((q) => { S.raw = q.docs.map((d) => Object.assign({ id: d.id }, d.data())); merge(); S.loaded = true; render(); }, fail);
   db.collection('votes').onSnapshot((q) => { S.votes = new Map(q.docs.map((d) => [d.id, d.data()])); render(); }, fail);
   db.collection('comments').onSnapshot((q) => { S.comments = q.docs.map((d) => d.data()); renderDetail(); }, fail);
   db.collection('edits').onSnapshot((q) => { S.edits = q.docs.map((d) => d.data()); renderDetail(); }, fail);
-  setTimeout(async () => { if (me.name && people[S.me] !== me.name) { try { await db.doc('people/' + S.me).set({ name: me.name }); } catch (e) {} } }, 1500);
+  S.myName = me.name;
+  setTimeout(async () => {
+    if (me.name && (people[S.me] !== me.name || (S.bu && (S.pbu || {})[S.me] !== S.bu))) { try { await db.doc('people/' + S.me).set({ name: me.name, bu: S.bu || null }); } catch (e) {} }
+    const mv = myVote(); if (S.bu && mv.ideas.length && mv.country !== S.bu) await saveVote(mv.ideas, S.bu);
+  }, 1500);
   setInterval(() => { if (!document.hidden) db.refreshAll(); }, CONFIG.REFRESH_SECONDS * 1000);
 })();
 
